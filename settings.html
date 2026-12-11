@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitle">SaveWise AI – Settings</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Palette */
+      --blue: #2d00f7;
+      --electric-indigo: #6a00f4;
+      --ultra-violet: #8900f2;
+      --purple-1: #a100f2;
+      --purple-2: #b100e8;
+      --hyper-magenta: #bc00dd;
+      --vivid-orchid-1: #d100d1;
+      --vivid-orchid-2: #db00b6;
+      --electric-rose: #e500a4;
+      --barbie-pink: #f20089;
+
+      --bg-gradient: linear-gradient(120deg, #f7f0ff, #ece0ff, #ffe3f3, #e6e1ff, #f7f0ff);
+      --panel-bg: rgba(255, 255, 255, 0.78);
+      --panel-border: rgba(137, 0, 242, 0.22);
+      --sidebar-bg: rgba(255, 255, 255, 0.94);
+      --modal-bg: rgba(255, 255, 255, 0.97);
+      --input-bg: rgba(161, 0, 242, 0.06);
+
+      --text-main: #1a0070;
+      --text-bold: #12004d;
+      --text-muted: #6a00f4;
+      --banner-value-color: #000000;
+
+      --accent-purple: #8900f2;
+      --accent-glow: rgba(137, 0, 242, 0.28);
+      --neon-green: #059669;
+      --neon-red: #f20089;
+      --neon-cyan: #2d00f7;
+      --neon-yellow: #d97706;
+      --card-shadow: 0 10px 30px rgba(137, 0, 242, 0.1);
+
+      --gradient-btn: linear-gradient(135deg, #2d00f7, #8900f2 45%, #f20089);
+      --sidebar-w: 270px;
+    }
+
+    body.dark-theme, html.dark-theme {
+      --bg-gradient: linear-gradient(120deg, #0d0030, #1a0070, #2a0057, #14003f, #0d0030);
+      --panel-bg: rgba(26, 0, 112, 0.5);
+      --panel-border: rgba(177, 0, 232, 0.35);
+      --sidebar-bg: rgba(13, 0, 48, 0.92);
+      --modal-bg: rgba(20, 0, 63, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.08);
+      --text-main: #f1e8ff;
+      --text-bold: #ffffff;
+      --text-muted: #d9c2ff;
+      --banner-value-color: #ffffff;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ANIMATED GRADIENT BACKGROUND */
+    body {
+      background: var(--bg-gradient);
+      background-size: 300% 300%;
+      animation: gradientShift 16s ease infinite;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ---------- BACKGROUND LAYERS ---------- */
+    .bg-animation {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-animation, .bg-animation * { transition: none; }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(137, 0, 242, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(137, 0, 242, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+    }
+
+    body.dark-theme .grid-overlay {
+      background-image:
+        linear-gradient(rgba(217, 194, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 194, 255, 0.08) 1px, transparent 1px);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.5;
+      animation: pulseGlow 8s infinite alternate ease-in-out;
+    }
+
+    .orb-1 { width: 350px; height: 350px; background: rgba(45, 0, 247, 0.35); top: -50px; left: -50px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(242, 0, 137, 0.3); bottom: -80px; right: -80px; animation-delay: -4s; }
+    
+    .orb-3 { width: 300px; height: 300px; background: rgba(188, 0, 221, 0.3); top: 40%; left: 55%; animation-delay: -2s; }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.45; }
+      100% { transform: scale(1.2) translate(20px, 20px); opacity: 0.75; }
+    }
+
+    /* Rotating rings */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(137, 0, 242, 0.25);
+      animation: spin 40s linear infinite;
+    }
+    .ring-1 { width: 520px; height: 520px; top: -160px; right: -120px; }
+    .ring-2 {
+      width: 360px; height: 360px;
+      bottom: 12%;
+      left: calc(var(--sidebar-w) + 40px);
+      border-color: rgba(242, 0, 137, 0.22);
+      animation-direction: reverse;
+      animation-duration: 55s;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Animated savings bars */
+    .bars {
+      position: absolute;
+      left: var(--sidebar-w);
+      right: 0;
+      bottom: 0;
+      height: 28%;
+      display: flex;
+      align-items: flex-end;
+      gap: 2.2%;
+      padding: 0 3%;
+      opacity: 0.35;
+    }
+    .bars span {
+      flex: 1;
+      height: var(--h);
+      border-radius: 10px 10px 0 0;
+      transform-origin: bottom;
+      background: linear-gradient(180deg, #f20089, #8900f2 55%, #2d00f7);
+      animation: barPulse 4s ease-in-out infinite alternate;
+      animation-delay: var(--d);
+    }
+    @keyframes barPulse {
+      from { transform: scaleY(0.5); }
+      to   { transform: scaleY(1); }
+    }
+
+    /* Animated savings sparkline */
+    .sparkline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 34%;
+      opacity: 0.5;
+    }
+
+    .spark-line {
+      fill: none;
+      stroke: url(#sparkGrad);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: drawLine 7s ease-in-out infinite;
+    }
+
+    .spark-area {
+      fill: url(#areaGrad);
+      opacity: 0;
+      animation: fadeArea 7s ease-in-out infinite;
+    }
+
+    @keyframes drawLine {
+      0%   { stroke-dashoffset: 2000; }
+      60%  { stroke-dashoffset: 0; }
+      90%  { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes fadeArea {
+      0%, 30% { opacity: 0; }
+      60%, 90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Floating wealth symbols */
+    .wealth-symbol {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.5;
+      animation: floatUp 12s infinite linear;
+    }
+
+    .wealth-symbol:nth-of-type(1) { left: 30%; animation-duration: 9s;  animation-delay: 0s; }
+    .wealth-symbol:nth-of-type(2) { left: 45%; animation-duration: 13s; animation-delay: 2s; }
+    .wealth-symbol:nth-of-type(3) { left: 60%; animation-duration: 10s; animation-delay: 1s; }
+    .wealth-symbol:nth-of-type(4) { left: 78%; animation-duration: 14s; animation-delay: 4s; }
+    .wealth-symbol:nth-of-type(5) { left: 92%; animation-duration: 11s; animation-delay: 3s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Floating transaction cards */
+    .txn-layer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--sidebar-w);
+      right: 0;
+      overflow: hidden;
+    }
+
+    .txn-card {
+      position: absolute;
+      bottom: -100px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px 11px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(137, 0, 242, 0.22);
+      white-space: nowrap;
+      opacity: 0;
+      animation: txnRise var(--dur) linear var(--delay) infinite;
+    }
+
+    body.dark-theme .txn-card { background: rgba(40, 8, 120, 0.9); }
+
+    .txn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .txn-card.credit .txn-icon { background: linear-gradient(135deg, #2d00f7, #8900f2); }
+    .txn-card.debit  .txn-icon { background: linear-gradient(135deg, #db00b6, #f20089); }
+
+    .txn-info { display: flex; flex-direction: column; line-height: 1.25; }
+    .txn-title { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .txn-amount { font-size: 1.02rem; font-weight: 800; }
+    .txn-card.credit .txn-amount { color: var(--blue); }
+    .txn-card.debit  .txn-amount { color: var(--barbie-pink); }
+    body.dark-theme .txn-card.credit .txn-amount { color: #b5adff; }
+
+    @keyframes txnRise {
+      0%   { transform: translateY(0) rotate(var(--rot)); opacity: 0; }
+      8%   { opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translateY(-125vh) rotate(calc(var(--rot) * -1)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .orb, .wealth-symbol, .txn-card, .spark-line, .spark-area, .ring, .bars span { animation: none; }
+      .txn-layer { display: none; }
+      .spark-line { stroke-dashoffset: 0; }
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--panel-border);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      position: fixed;
+      height: 100vh;
+      z-index: 10;
+      box-shadow: 8px 0 30px rgba(137, 0, 242, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-bold);
+      margin-bottom: 36px;
+      padding: 0 8px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--gradient-btn);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .nav-item i { font-size: 1.15rem; color: var(--ultra-violet); }
+
+    .nav-item:hover {
+      background: rgba(137, 0, 242, 0.1);
+      color: var(--text-bold);
+      transform: translateX(5px);
+      border-color: rgba(137, 0, 242, 0.22);
+    }
+
+    .nav-item.active {
+      background: var(--gradient-btn);
+      color: #ffffff !important;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(137, 0, 242, 0.35);
+    }
+
+    .nav-item.active i { color: #ffffff !important; }
+
+    .nav-item.logout {
+      color: var(--barbie-pink);
+      font-weight: 800;
+      margin-top: auto;
+      background: rgba(242, 0, 137, 0.06);
+      border: 1px solid rgba(242, 0, 137, 0.2);
+    }
+
+    .nav-item.logout i { color: var(--barbie-pink); }
+
+    .nav-item.logout:hover {
+      background: rgba(242, 0, 137, 0.15);
+      color: var(--electric-rose);
+    }
+
+    
+    /* Settings-page extra colour variables (same palette) */
+    :root {
+      --accent: #8900f2;
+      --accent-2: #f20089;
+      --accent-soft: rgba(137, 0, 242, 0.14);
+      --accent-border: rgba(137, 0, 242, 0.35);
+      --test-btn-bg: #ffffff;
+    }
+    body.dark-theme {
+      --accent: #bc00dd;
+      --accent-2: #ff2a9d;
+      --accent-soft: rgba(188, 0, 221, 0.24);
+      --accent-border: rgba(219, 0, 182, 0.45);
+      --test-btn-bg: rgba(45, 12, 92, 0.9);
+      --neon-red: #ff6b9d;
+    }
+
+    /* ---------- MAIN WRAPPER ---------- */
+    .main-wrapper { margin-left: var(--sidebar-w); flex: 1; padding: 40px; max-width: 1350px; position: relative; z-index: 1; }
+
+    .header-bar {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; gap: 16px; flex-wrap: wrap;
+      background: var(--panel-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--panel-border); border-radius: 20px; padding: 18px 24px; box-shadow: var(--card-shadow);
+      animation: welcomeGlow 5s ease-in-out infinite alternate;
+    }
+    .user-greeting h2 { font-size: 1.75rem; font-weight: 800; color: var(--text-bold); letter-spacing: -0.5px; line-height: 1.25; }
+    .user-greeting p { color: var(--text-muted); font-size: 1rem; font-weight: 600; margin-top: 6px; line-height: 1.45; }
+
+    .save-all-btn { padding: 12px 22px; border-radius: 14px; border: none; background: var(--gradient-btn); color: #ffffff; font-weight: 800; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px var(--accent-glow); }
+    .save-all-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .settings-card { background: var(--panel-bg); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--panel-border); border-radius: 22px; padding: 26px 28px; box-shadow: var(--card-shadow); position: relative; overflow: hidden; }
+    .settings-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-btn); opacity: 0.85; }
+    .settings-card.full-span { grid-column: 1 / -1; }
+
+    .card-title { font-size: 1.18rem; font-weight: 800; color: var(--text-bold); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .card-title i { color: var(--accent); }
+    .card-sub { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 18px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--input-bg); color: var(--text-bold); font-weight: 700; font-size: 0.92rem; outline: none; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(177, 0, 232, 0.18); }
+    .form-group select option { background: var(--modal-bg); color: var(--text-bold); }
+    body.dark-theme .form-group select option { background: #1a0070; color: #ffffff; }
+
+    .theme-selector-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+    .theme-choice-btn { padding: 13px 16px; border-radius: 14px; border: 1px solid var(--panel-border); background: var(--input-bg); color: var(--text-bold); font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .theme-choice-btn.active { background: var(--gradient-btn); color: #ffffff; border-color: transparent; box-shadow: 0 6px 16px var(--accent-glow); }
+
+    .password-input-wrap { position: relative; display: flex; align-items: center; }
+    .password-input-wrap input { padding-right: 42px; }
+    .toggle-eye { position: absolute; right: 12px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.95rem; padding: 4px; }
+    .toggle-eye:hover { color: var(--accent); }
+
+    .password-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+    .pwd-hint { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 12px; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 16px; background: var(--input-bg); border: 1px solid var(--panel-border); border-radius: 16px; }
+    .toggle-row strong { display: block; font-size: 0.92rem; font-weight: 800; color: var(--text-bold); }
+    .toggle-row small { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .toggle-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .sound-test-btn { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--accent-border); background: var(--test-btn-bg); color: var(--text-bold); font-weight: 800; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .sound-test-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: rgba(137, 0, 242, 0.28); border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #ffffff; border-radius: 50%; }
+    input:checked + .slider { background: var(--gradient-btn); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    .help-search-wrap { position: relative; margin-bottom: 16px; }
+    .help-search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .help-search { width: 100%; padding: 12px 14px 12px 40px; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--input-bg); color: var(--text-bold); font-weight: 700; font-size: 0.9rem; outline: none; }
+    .help-search:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(177, 0, 232, 0.18); }
+
+    .help-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .help-topic-card { background: var(--input-bg); border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; cursor: pointer; }
+    .help-topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .help-topic-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .help-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--gradient-btn); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+    .help-topic-card h4 { font-size: 0.94rem; font-weight: 800; color: var(--text-bold); }
+    .help-topic-card p { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); line-height: 1.45; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--input-bg); border: 1px solid var(--panel-border); border-radius: 14px; overflow: hidden; }
+    .faq-q { width: 100%; background: transparent; border: none; padding: 14px 16px; text-align: left; font-weight: 800; font-size: 0.9rem; color: var(--text-bold); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .faq-a { display: none; padding: 0 16px 14px; font-size: 0.84rem; font-weight: 600; color: var(--text-muted); line-height: 1.55; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q i { transform: rotate(180deg); }
+
+    .help-btn { padding: 10px 16px; border-radius: 11px; border: none; background: var(--gradient-btn); color: #ffffff; font-weight: 800; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .help-btn:hover { filter: brightness(1.06); }
+
+    .secondary-btn { padding: 10px 16px; border-radius: 11px; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--text-bold); font-weight: 800; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .secondary-btn:hover { border-color: var(--accent); }
+
+    .danger-stack { display: flex; flex-direction: column; gap: 12px; }
+    .danger-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; background: rgba(242, 0, 137, 0.08); border: 1px solid rgba(242, 0, 137, 0.26); border-radius: 15px; flex-wrap: wrap; }
+    .danger-row.critical { background: rgba(242, 0, 137, 0.14); border-color: rgba(242, 0, 137, 0.45); }
+    .danger-btn { padding: 10px 16px; border-radius: 11px; border: 1px solid rgba(242, 0, 137, 0.38); background: rgba(242, 0, 137, 0.14); color: var(--neon-red); font-weight: 800; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .danger-btn.solid-danger { background: var(--neon-red); color: #ffffff; border-color: var(--neon-red); }
+    .danger-btn:hover { filter: brightness(1.06); }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(13, 0, 48, 0.65); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    .modal-card { background: var(--modal-bg); border: 1px solid var(--accent-border); border-radius: 22px; width: 100%; max-width: 500px; padding: 24px 26px; box-shadow: 0 20px 44px rgba(13, 0, 48, 0.35); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { font-size: 1.12rem; font-weight: 800; color: var(--text-bold); }
+    .modal-head i { cursor: pointer; color: var(--text-muted); font-size: 1.1rem; }
+    .modal-body { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); line-height: 1.6; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 300; max-width: 340px; padding: 14px 18px; border-radius: 14px; background: var(--gradient-btn); color: #ffffff; font-weight: 800; font-size: 0.9rem; opacity: 0; transform: translateY(16px); pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { background: var(--neon-red); }
+
+    @media (max-width: 960px) {
+      :root { --sidebar-w: 80px; }
+      .sidebar { padding: 20px 10px; }
+      .brand span, .nav-item span { display: none; }
+      .main-wrapper { padding: 22px; }
+      .user-greeting h2 { font-size: 1.3rem; }
+      .settings-grid, .help-topics, .form-row, .form-row-3, .theme-selector-group { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- EXTRA DESIGN LAYERS ---------- */
+    .deco-layer { position: absolute; top: 0; bottom: 0; left: var(--sidebar-w); right: 0; overflow: hidden; }
+    .aurora {
+      position: absolute; width: 140%; height: 70%; top: -25%; left: -20%;
+      background: conic-gradient(from 0deg at 50% 50%, rgba(45,0,247,.28), rgba(188,0,221,.24), rgba(242,0,137,.26), rgba(137,0,242,.24), rgba(45,0,247,.28));
+      filter: blur(110px); opacity: .55; animation: spin 60s linear infinite;
+    }
+    body.dark-theme .aurora { opacity: .4; }
+
+    .shape {
+      position: absolute; width: var(--sz); height: var(--sz);
+      border: 2px solid rgba(137,0,242,.3);
+      background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(137,0,242,.06));
+      animation: drift var(--t) ease-in-out infinite alternate; animation-delay: var(--d);
+    }
+    body.dark-theme .shape { background: linear-gradient(135deg, rgba(177,0,232,.18), rgba(45,0,247,.05)); border-color: rgba(217,194,255,.3); }
+    .shape.sq  { border-radius: 22%; }
+    .shape.ci  { border-radius: 50%; border-color: rgba(242,0,137,.32); }
+    .shape.tri { border: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, rgba(45,0,247,.22), rgba(242,0,137,.2)); }
+    .shape.hex { border: none; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); background: linear-gradient(135deg, rgba(137,0,242,.2), rgba(219,0,182,.2)); }
+    @keyframes drift {
+      from { transform: translateY(0) rotate(0deg); }
+      to   { transform: translateY(-46px) rotate(110deg); }
+    }
+
+    .sparkle {
+      position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
+      background: #bc00dd; box-shadow: 0 0 10px 2px rgba(188,0,221,.65);
+      opacity: 0; animation: twinkle var(--t) ease-in-out infinite; animation-delay: var(--d);
+    }
+    body.dark-theme .sparkle { background: #fff; box-shadow: 0 0 12px 3px rgba(217,194,255,.8); }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(.4); }
+      50%      { opacity: .9; transform: scale(1); }
+    }
+
+    /* Card polish */
+    .sync-card, .cat-card { position: relative; overflow: hidden; }
+    .sync-card::before, .cat-card::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+      background: var(--gradient-btn); opacity: .85;
+    }
+    .sync-card::after, .cat-card::after {
+      content: ""; position: absolute; width: 120px; height: 120px; right: -40px; bottom: -50px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(137,0,242,.18), transparent 70%); pointer-events: none;
+    }
+    .add-category-panel::before {
+      content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1.5px; pointer-events: none;
+      background: linear-gradient(135deg, rgba(45,0,247,.45), rgba(188,0,221,.25), rgba(242,0,137,.45));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .header-two-line-label { animation: welcomeGlow 5s ease-in-out infinite alternate; }
+    @keyframes welcomeGlow {
+      from { box-shadow: 0 10px 30px rgba(137,0,242,.10); }
+      to   { box-shadow: 0 12px 38px rgba(242,0,137,.22); }
+    }
+    .nav-item.active { animation: navGlow 3s ease-in-out infinite alternate; }
+    @keyframes navGlow {
+      from { box-shadow: 0 8px 20px rgba(137,0,242,.30); }
+      to   { box-shadow: 0 10px 28px rgba(242,0,137,.50); }
+    }
+    @media (max-width: 960px) { .shape, .sparkle { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .shape, .sparkle, .header-two-line-label, .nav-item.active { animation: none; }
+      .sparkle { opacity: .6; }
+    }
+
+    /* ---------- NAV SIZE LOCK (same in every page) ---------- */
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .sidebar .brand { font-size: 21.6px; }
+    .sidebar .nav-item { font-size: 15.2px !important; padding: 14px 20px; gap: 14px; line-height: 1.4; }
+    .sidebar .nav-item span { font-size: 15.2px !important; }
+    .sidebar .nav-item i { font-size: 18.4px !important; width: 20px; text-align: center; }
+    .sidebar .nav-links { gap: 10px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-animation" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+    <div class="orb orb-3"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="bars" id="barsLayer"></div>
+    <div class="deco-layer" id="decoLayer"></div>
+
+    <svg class="sparkline" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2d00f7"/>
+          <stop offset="50%" stop-color="#bc00dd"/>
+          <stop offset="100%" stop-color="#f20089"/>
+        </linearGradient>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8900f2" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#8900f2" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="spark-area" d="M0,170 L100,150 L200,160 L320,115 L430,130 L540,85 L650,100 L760,60 L880,75 L990,35 L1100,50 L1200,15 L1200,200 L0,200 Z"/>
+      <path class="spark-line" d="M0,170 L100,150 L200,160 L320,115 L430,130 L540,85 L650,100 L760,60 L880,75 L990,35 L1100,50 L1200,15"/>
+    </svg>
+
+    <div class="wealth-symbol">🪙</div>
+    <div class="wealth-symbol">💵</div>
+    <div class="wealth-symbol">📊</div>
+    <div class="wealth-symbol">💰</div>
+    <div class="wealth-symbol">💳</div>
+
+    <div class="txn-layer" id="txnLayer"></div>
+  </div>
+
+  
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <div class="brand" style="cursor:pointer;" onclick="window.location.href='index.html'">
+      <div class="brand-icon">🛡️</div>
+      <span>SaveWise AI</span>
+    </div>
+    <ul class="nav-links">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">Home</span></a>
+      <a href="budget.html" class="nav-item"><i class="fa-solid fa-wallet"></i> <span data-i18n="navBudget">Budget</span></a>
+      <a href="transactions.html" class="nav-item"><i class="fa-solid fa-list-check"></i> <span data-i18n="navTransactions">Transactions</span></a>
+      <a href="goals.html" class="nav-item"><i class="fa-solid fa-bullseye"></i> <span data-i18n="navGoals">Savings Goals</span></a>
+      <a href="analytics.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> <span data-i18n="navAnalytics">Analytics</span></a>
+      <a href="chatbot.html" class="nav-item"><i class="fa-solid fa-robot"></i> <span data-i18n="navChat">Finora AI Chat</span></a>
+      <a href="feedback.html" class="nav-item"><i class="fa-solid fa-comment-dots"></i> <span data-i18n="navFeedback">Feedback</span></a>
+      <a href="settings.html" class="nav-item active"><i class="fa-solid fa-gear"></i> <span data-i18n="navSettings">Settings</span></a>
+      <a href="javascript:void(0);" class="nav-item logout" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="navLogout">Logout</span></a>
+    </ul>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="header-bar">
+      <div class="user-greeting">
+        <h2 data-i18n="settingsHeading">Settings</h2>
+        <p data-i18n="settingsSub">Preview the theme live, then click Save Changes to save everything.</p>
+      </div>
+      <button class="save-all-btn" onclick="saveSettings()">
+        <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="saveChanges">Save Changes</span>
+      </button>
+    </div>
+
+    <div class="settings-grid">
+
+      <!-- 1. Separate Theme Card -->
+      <div class="settings-card">
+        <div class="card-title"><i class="fa-solid fa-palette"></i> <span data-i18n="themeCardTitle">Theme</span></div>
+        <div class="card-sub" data-i18n="themeCardSub">Preview Light or Dark Mode immediately; click Save Changes to persist.</div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label data-i18n="themeFieldLabel">Appearance Theme</label>
+          <div class="theme-selector-group">
+            <button type="button" class="theme-choice-btn active" id="lightThemeBtn" onclick="previewThemeMode('light')">
+              <i class="fa-solid fa-sun"></i> <span data-i18n="lightMode">Light Mode</span>
+            </button>
+            <button type="button" class="theme-choice-btn" id="darkThemeBtn" onclick="previewThemeMode('dark')">
+              <i class="fa-solid fa-moon"></i> <span data-i18n="darkMode">Dark Mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Currency & Number Format -->
+      <div class="settings-card">
+        <div class="card-title"><i class="fa-solid fa-coins"></i> <span data-i18n="currencyCardTitle">Currency &amp; Format</span></div>
+        <div class="card-sub" data-i18n="currencyCardSub">Set your preferred currency symbol and number grouping format.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="currencySelect" data-i18n="currencyLabel">Primary Currency</label>
+            <select id="currencySelect">
+              <option value="₹">INR (₹) – Indian Rupee</option>
+              <option value="$">USD ($) – US Dollar</option>
+              <option value="€">EUR (€) – Euro</option>
+              <option value="£">GBP (£) – British Pound</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="numberFormat" data-i18n="numberFormatLabel">Number Formatting</label>
+            <select id="numberFormat">
+              <option value="en-IN">Indian (1,00,000)</option>
+              <option value="en-US">International (100,000)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Profile Information -->
+      <div class="settings-card full-span">
+        <div class="card-title"><i class="fa-solid fa-user-circle"></i> <span data-i18n="profileTitle">Profile Information</span></div>
+        <div class="card-sub" data-i18n="profileSub">Update your display name, email, and monthly base income.</div>
+
+        <div class="form-group">
+          <label for="profName" data-i18n="fullNameLabel">Full Name</label>
+          <input type="text" id="profName" placeholder="e.g. Sakthi Priya">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="profEmail" data-i18n="emailLabel">Email Address</label>
+            <input type="email" id="profEmail" placeholder="you@savewise.ai">
+          </div>
+          <div class="form-group">
+            <label for="profIncome" data-i18n="incomeLabel">Monthly Base Income</label>
+            <input type="number" id="profIncome" placeholder="e.g. 50000" min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Change Password Form -->
+      <div class="settings-card full-span">
+        <div class="card-title"><i class="fa-solid fa-lock"></i> <span data-i18n="changePwdTitle">Change Password</span></div>
+        <div class="card-sub" data-i18n="changePwdSub">Update your account password to keep your SaveWise AI profile secure.</div>
+
+        <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="currentPwd" data-i18n="currentPwdLabel">Current Password</label>
+              <div class="password-input-wrap">
+                <input type="password" id="currentPwd" placeholder="Enter current password" required>
+                <button type="button" class="toggle-eye" onclick="togglePwdVisibility('currentPwd', this)" aria-label="Toggle password visibility">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="newPwd" data-i18n="newPwdLabel">New Password</label>
+              <div class="password-input-wrap">
+                <input type="password" id="newPwd" placeholder="Min 6 characters" minlength="6" required>
+                <button type="button" class="toggle-eye" onclick="togglePwdVisibility('newPwd', this)" aria-label="Toggle password visibility">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPwd" data-i18n="confirmPwdLabel">Confirm New Password</label>
+              <div class="password-input-wrap">
+                <input type="password" id="confirmPwd" placeholder="Re-enter new password" minlength="6" required>
+                <button type="button" class="toggle-eye" onclick="togglePwdVisibility('confirmPwd', this)" aria-label="Toggle password visibility">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="password-footer">
+            <span class="pwd-hint" id="pwdStatusHint" data-i18n="pwdHint">Use at least 6 characters with letters and numbers.</span>
+            <button type="submit" class="help-btn">
+              <i class="fa-solid fa-key"></i> <span data-i18n="updatePwdBtn">Update Password</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 6. Notifications & Sound Alerts -->
+      <div class="settings-card full-span">
+        <div class="card-title"><i class="fa-solid fa-bell"></i> <span data-i18n="notifTitle">Notifications &amp; Sound Alerts</span></div>
+        <div class="card-sub" data-i18n="notifSub">Control budget limit warning sounds, saving goal reminders, and insurance policy alerts.</div>
+
+        <div class="toggle-list">
+          <div class="toggle-row">
+            <div>
+              <strong data-i18n="soundChimeTitle">Notification Sound &amp; Budget Limit Chime</strong>
+              <small data-i18n="soundChimeSub">Play a gentle sound alert when budget limits are reached or notifications trigger</small>
+            </div>
+            <div class="toggle-actions">
+              <button type="button" class="sound-test-btn" onclick="testNotificationSound()">
+                <i class="fa-solid fa-volume-high"></i> <span data-i18n="testSoundBtn">Test Sound</span>
+              </button>
+              <label class="switch">
+                <input type="checkbox" id="notifSound" checked onchange="onSoundToggleChange()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong data-i18n="budgetAlertTitle">Budget Limit &amp; Overspending Alert</strong>
+              <small data-i18n="budgetAlertSub">Sound and alert when monthly category spending reaches or crosses your budget limit</small>
+            </div>
+            <div class="toggle-actions">
+              <button type="button" class="sound-test-btn" onclick="testBudgetLimitAlert()">
+                <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="testLimitBtn">Test Limit Alert</span>
+              </button>
+              <label class="switch">
+                <input type="checkbox" id="notifBudget" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong data-i18n="goalAlertTitle">Saving Goal Milestone Alerts</strong>
+              <small data-i18n="goalAlertSub">Notify when you reach 50%, 80%, and 100% of any saving goal</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="notifGoals" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong data-i18n="policyAlertTitle">Policy Premium Due Reminders</strong>
+              <small data-i18n="policyAlertSub">Highlight upcoming insurance premiums within 90 days of due date</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="notifPolicy" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Standalone Help Center Inside Settings -->
+      <div class="settings-card full-span" id="helpCenterSection">
+        <div class="card-title"><i class="fa-solid fa-circle-question"></i> <span data-i18n="helpCenterTitle">Help Center</span></div>
+        <div class="card-sub" data-i18n="helpCenterSub">Built-in guides and FAQs right inside Settings — no separate navigation link needed.</div>
+
+        <div class="help-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="help-search" id="helpSearchInput" placeholder="Search Help Center topics (e.g. dark mode, sound, budget limit)..." oninput="filterHelpFaqs()">
+        </div>
+
+        <div class="help-topics">
+          <div class="help-topic-card" onclick="openHelpTopic('goals')">
+            <div class="help-topic-head">
+              <div class="help-icon"><i class="fa-solid fa-bullseye"></i></div>
+              <h4 data-i18n="topicGoalsTitle">Saving Goals Guide</h4>
+            </div>
+            <p data-i18n="topicGoalsDesc">Learn how to create milestone targets, log deposits, and inspect yearly bars from 2026 onwards.</p>
+          </div>
+
+          <div class="help-topic-card" onclick="openHelpTopic('alerts')">
+            <div class="help-topic-head">
+              <div class="help-icon"><i class="fa-solid fa-volume-high"></i></div>
+              <h4 data-i18n="topicAlertsTitle">Budget Alerts &amp; Sound</h4>
+            </div>
+            <p data-i18n="topicAlertsDesc">Enable notification chimes and test budget limit warning sounds directly in Settings.</p>
+          </div>
+
+          <div class="help-topic-card" onclick="openHelpTopic('data')">
+            <div class="help-topic-head">
+              <div class="help-icon"><i class="fa-solid fa-database"></i></div>
+              <h4 data-i18n="topicDataTitle">Backups &amp; Account</h4>
+            </div>
+            <p data-i18n="topicDataDesc">Export or import JSON backups, or permanently delete your local SaveWise AI account.</p>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" type="button" onclick="toggleFaq(this)">
+              <span data-i18n="faqSoundQ">Why didn't I hear a notification sound when setting a budget limit?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a" data-i18n="faqSoundA">
+              Make sure Notification Sound &amp; Budget Limit Chime is toggled ON here in Settings and click Save Changes. You can also click Test Limit Alert anytime to verify browser audio output.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" onclick="toggleFaq(this)">
+              <span data-i18n="faqBackupQ">How do I back up or restore my data using JSON?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a" data-i18n="faqBackupA">
+              Use Export Data to download a savewise_backup.json file, and click Import JSON Backup next to it anytime to restore your saved goals, funds, transactions, and settings.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" onclick="toggleFaq(this)">
+              <span data-i18n="faqDeleteQ">What happens if I delete my SaveWise AI account?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a" data-i18n="faqDeleteA">
+              Deleting your account in the Data &amp; Account section below permanently removes your profile, budgets, transactions, goals, and login entry from this browser.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Data & Account Management -->
+      <div class="settings-card full-span">
+        <div class="card-title"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="dataCardTitle">Data &amp; Account</span></div>
+        <div class="card-sub" data-i18n="dataCardSub">Export/import JSON backups, reset settings, or permanently delete your account.</div>
+
+        <div class="danger-stack">
+          <div class="danger-row">
+            <div>
+              <strong style="color: var(--text-bold); font-size: 0.94rem;" data-i18n="backupRowTitle">Backup &amp; Restore Account Data (JSON)</strong>
+              <small style="display:block; color: var(--text-muted); font-weight: 600;" data-i18n="backupRowSub">Export a JSON snapshot or import a saved backup file to restore your profile, goals, funds, and transactions.</small>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="help-btn" type="button" onclick="exportUserData()"><i class="fa-solid fa-download"></i> <span data-i18n="exportBtn">Export Data</span></button>
+              <button class="secondary-btn" type="button" onclick="triggerImportBackup()"><i class="fa-solid fa-upload"></i> <span data-i18n="importBtn">Import JSON Backup</span></button>
+              <button class="danger-btn" type="button" onclick="resetSettingsDefaults()"><i class="fa-solid fa-rotate-left"></i> <span data-i18n="resetBtn">Reset Settings</span></button>
+              <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none;" onchange="handleImportBackup(event)">
+            </div>
+          </div>
+
+          <div class="danger-row critical">
+            <div>
+              <strong style="color: var(--neon-red); font-size: 0.94rem;" data-i18n="deleteRowTitle">Delete SaveWise AI Account</strong>
+              <small style="display:block; color: var(--text-muted); font-weight: 600;" data-i18n="deleteRowSub">Permanently delete this account and erase all associated goals, budgets, funds, and transactions from local storage.</small>
+            </div>
+            <button class="danger-btn solid-danger" type="button" onclick="openDeleteAccountModal()">
+              <i class="fa-solid fa-trash-can"></i> <span data-i18n="deleteBtn">Delete Account</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="helpTopicModal" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="helpModalTitle">Help Guide</h3>
+        <i class="fa-solid fa-xmark" onclick="closeHelpModal()"></i>
+      </div>
+      <div class="modal-body" id="helpModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteAccountModal" onclick="if(event.target===this) closeDeleteAccountModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="color: var(--neon-red);"><i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="deleteModalTitle">Delete Account Permanently?</span></h3>
+        <i class="fa-solid fa-xmark" onclick="closeDeleteAccountModal()"></i>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 12px;">
+          <span data-i18n="deleteModalBody">This will permanently remove account</span> <strong id="deleteTargetEmail"></strong> <span data-i18n="deleteModalBodyEnd">and all saved data from this browser. This action cannot be undone.</span>
+        </p>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="deleteConfirmInput"><span data-i18n="typeDeleteLabel">Type</span> <strong>DELETE</strong> <span data-i18n="toConfirmLabel">to confirm</span></label>
+          <input type="text" id="deleteConfirmInput" placeholder="DELETE" autocomplete="off">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" onclick="closeDeleteAccountModal()" data-i18n="cancelBtn">Cancel</button>
+        <button type="button" class="danger-btn solid-danger" onclick="confirmDeleteAccount()">
+          <i class="fa-solid fa-trash-can"></i> <span data-i18n="confirmDeleteBtn">Permanently Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ---------- Animated bars (background) ---------- */
+    (function buildBars() {
+      const layer = document.getElementById('barsLayer');
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement('span');
+        s.style.setProperty('--h', (30 + Math.random() * 70) + '%');
+        s.style.setProperty('--d', (-Math.random() * 4) + 's');
+        layer.appendChild(s);
+      }
+    })();
+
+    /* ---------- Floating transaction cards (background) ---------- */
+    (function buildTransactions() {
+      const layer = document.getElementById('txnLayer');
+      const txns = [
+        { icon: '💼', title: 'Salary Credited',  amount: '+₹50,000', type: 'credit' },
+        { icon: '🍔', title: 'Swiggy',           amount: '-₹320',    type: 'debit'  },
+        { icon: '🏦', title: 'Savings Deposit',  amount: '+₹5,000',  type: 'credit' },
+        { icon: '🛒', title: 'Grocery',          amount: '-₹1,450',  type: 'debit'  },
+        { icon: '📈', title: 'Mutual Fund SIP',  amount: '-₹2,000',  type: 'debit'  },
+        { icon: '🎁', title: 'Cashback',         amount: '+₹150',    type: 'credit' },
+        { icon: '⚡', title: 'EB Bill',          amount: '-₹890',    type: 'debit'  },
+        { icon: '☕', title: 'Coffee',           amount: '-₹120',    type: 'debit'  },
+        { icon: '💸', title: 'Freelance Income', amount: '+₹12,500', type: 'credit' },
+        { icon: '🚕', title: 'Cab Ride',         amount: '-₹260',    type: 'debit'  },
+        { icon: '📱', title: 'Mobile Recharge',  amount: '-₹299',    type: 'debit'  },
+        { icon: '🏠', title: 'Rent Received',    amount: '+₹8,000',  type: 'credit' },
+        { icon: '🎬', title: 'Movie Tickets',    amount: '-₹540',    type: 'debit'  },
+        { icon: '💊', title: 'Pharmacy',         amount: '-₹410',    type: 'debit'  }
+      ];
+
+      txns.forEach((t, i) => {
+        const dur = 13 + Math.random() * 7;
+        const el = document.createElement('div');
+        el.className = 'txn-card ' + t.type;
+        el.style.left = (2 + (i * 7.1) % 72) + '%';
+        el.style.setProperty('--dur', dur + 's');
+        el.style.setProperty('--delay', (-Math.random() * dur) + 's');
+        el.style.setProperty('--rot', (Math.random() * 8 - 4) + 'deg');
+        el.innerHTML =
+          '<div class="txn-icon">' + t.icon + '</div>' +
+          '<div class="txn-info">' +
+            '<span class="txn-title">' + t.title + '</span>' +
+            '<span class="txn-amount">' + t.amount + '</span>' +
+          '</div>';
+        layer.appendChild(el);
+      });
+    })();
+
+    /* ---------- Shapes & sparkles (background) ---------- */
+    (function buildDecor() {
+      const layer = document.getElementById('decoLayer');
+      const kinds = ['sq', 'ci', 'tri', 'hex', 'sq', 'hex', 'ci', 'tri', 'hex', 'sq'];
+      kinds.forEach((k, i) => {
+        const el = document.createElement('div');
+        el.className = 'shape ' + k;
+        el.style.setProperty('--sz', (34 + Math.random() * 54) + 'px');
+        el.style.setProperty('--t', (6 + Math.random() * 6) + 's');
+        el.style.setProperty('--d', (-Math.random() * 8) + 's');
+        el.style.left = (4 + (i * 9.7) % 90) + '%';
+        el.style.top = (6 + (i * 23) % 78) + '%';
+        layer.appendChild(el);
+      });
+      for (let i = 0; i < 28; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.setProperty('--s', (3 + Math.random() * 4) + 'px');
+        sp.style.setProperty('--t', (3 + Math.random() * 4) + 's');
+        sp.style.setProperty('--d', (-Math.random() * 8) + 's');
+        sp.style.left = (Math.random() * 100) + '%';
+        sp.style.top = (Math.random() * 100) + '%';
+        layer.appendChild(sp);
+      }
+    })();
+
+    
+    const currentUserEmail = localStorage.getItem('savewise_current_user') || 'user@savewise.ai';
+    const userScopedKey = `savewise_userData_${currentUserEmail}`;
+    let selectedTheme = 'light';
+    let selectedLang = 'en';
+
+    const TRANSLATIONS = {
+      en: {
+        pageTitle: 'SaveWise AI – Settings',
+        navHome: 'Home',
+        navBudget: 'Budget',
+        navTransactions: 'Transactions',
+        navGoals: 'Savings Goals',
+        navAnalytics: 'Analytics',
+        navChat: 'Finora AI Chat',
+        navFeedback: 'Feedback',
+        navSettings: 'Settings',
+        navLogout: 'Logout',
+        settingsHeading: 'Settings',
+        settingsSub: 'Preview the theme live, then click Save Changes to save everything.',
+        saveChanges: 'Save Changes',
+        themeCardTitle: 'Theme',
+        themeCardSub: 'Preview Light or Dark Mode immediately; click Save Changes to persist.',
+        themeFieldLabel: 'Appearance Theme',
+        lightMode: 'Light Mode',
+        darkMode: 'Dark Mode',
+        languageCardTitle: 'Language',
+        languageCardSub: 'Preview English, Tamil, or Hindi immediately; click Save Changes to persist.',
+        languageFieldLabel: 'Display Language',
+        profileTitle: 'Profile Information',
+        profileSub: 'Update your display name, email, and monthly base income.',
+        fullNameLabel: 'Full Name',
+        emailLabel: 'Email Address',
+        incomeLabel: 'Monthly Base Income',
+        currencyCardTitle: 'Currency & Format',
+        currencyCardSub: 'Set your preferred currency symbol and number grouping format.',
+        currencyLabel: 'Primary Currency',
+        numberFormatLabel: 'Number Formatting',
+        changePwdTitle: 'Change Password',
+        changePwdSub: 'Update your account password to keep your SaveWise AI profile secure.',
+        currentPwdLabel: 'Current Password',
+        newPwdLabel: 'New Password',
+        confirmPwdLabel: 'Confirm New Password',
+        pwdHint: 'Use at least 6 characters with letters and numbers.',
+        updatePwdBtn: 'Update Password',
+        notifTitle: 'Notifications & Sound Alerts',
+        notifSub: 'Control budget limit warning sounds, saving goal reminders, and insurance policy alerts.',
+        soundChimeTitle: 'Notification Sound & Budget Limit Chime',
+        soundChimeSub: 'Play a gentle sound alert when budget limits are reached or notifications trigger',
+        testSoundBtn: 'Test Sound',
+        budgetAlertTitle: 'Budget Limit & Overspending Alert',
+        budgetAlertSub: 'Sound and alert when monthly category spending reaches or crosses your budget limit',
+        testLimitBtn: 'Test Limit Alert',
+        goalAlertTitle: 'Saving Goal Milestone Alerts',
+        goalAlertSub: 'Notify when you reach 50%, 80%, and 100% of any saving goal',
+        policyAlertTitle: 'Policy Premium Due Reminders',
+        policyAlertSub: 'Highlight upcoming insurance premiums within 90 days of due date',
+        helpCenterTitle: 'Help Center',
+        helpCenterSub: 'Built-in guides and FAQs right inside Settings — no separate navigation link needed.',
+        topicGoalsTitle: 'Saving Goals Guide',
+        topicGoalsDesc: 'Learn how to create milestone targets, log deposits, and inspect yearly bars from 2026 onwards.',
+        topicAlertsTitle: 'Budget Alerts & Sound',
+        topicAlertsDesc: 'Enable notification chimes and test budget limit warning sounds directly in Settings.',
+        topicDataTitle: 'Backups & Account',
+        topicDataDesc: 'Export or import JSON backups, or permanently delete your local SaveWise AI account.',
+        faqLangQ: 'How do I switch between Tamil, English, and Hindi across all pages?',
+        faqLangA: 'Select Tamil, English, or Hindi in the Language card to preview it live, then click Save Changes to persist it across all pages.',
+        faqSoundQ: "Why didn't I hear a notification sound when setting a budget limit?",
+        faqSoundA: 'Make sure Notification Sound & Budget Limit Chime is toggled ON here in Settings and click Save Changes. You can also click Test Limit Alert anytime to verify browser audio output.',
+        faqBackupQ: 'How do I back up or restore my data using JSON?',
+        faqBackupA: 'Use Export Data to download a savewise_backup.json file, and click Import JSON Backup next to it anytime to restore your saved goals, funds, transactions, and settings.',
+        faqDeleteQ: 'What happens if I delete my SaveWise AI account?',
+        faqDeleteA: 'Deleting your account in the Data & Account section below permanently removes your profile, budgets, transactions, goals, and login entry from this browser.',
+        dataCardTitle: 'Data & Account',
+        dataCardSub: 'Export/import JSON backups, reset settings, or permanently delete your account.',
+        backupRowTitle: 'Backup & Restore Account Data (JSON)',
+        backupRowSub: 'Export a JSON snapshot or import a saved backup file to restore your profile, goals, funds, and transactions.',
+        exportBtn: 'Export Data',
+        importBtn: 'Import JSON Backup',
+        resetBtn: 'Reset Settings',
+        deleteRowTitle: 'Delete SaveWise AI Account',
+        deleteRowSub: 'Permanently delete this account and erase all associated goals, budgets, funds, and transactions from local storage.',
+        deleteBtn: 'Delete Account',
+        deleteModalTitle: 'Delete Account Permanently?',
+        deleteModalBody: 'This will permanently remove account',
+        deleteModalBodyEnd: 'and all saved data from this browser. This action cannot be undone.',
+        typeDeleteLabel: 'Type',
+        toConfirmLabel: 'to confirm',
+        cancelBtn: 'Cancel',
+        confirmDeleteBtn: 'Permanently Delete'
+      },
+      ta: {
+        pageTitle: 'SaveWise AI – அமைப்புகள்',
+        navHome: 'முகப்பு',
+        navBudget: 'பட்ஜெட்',
+        navTransactions: 'பரிவர்த்தனைகள்',
+        navGoals: 'சேமிப்பு இலக்குகள்',
+        navAnalytics: 'பகுப்பாய்வு',
+        navChat: 'ஃபினோரா AI சாட்',
+        navFeedback: 'கருத்து',
+        navSettings: 'அமைப்புகள்',
+        navLogout: 'வெளியேறு',
+        settingsHeading: 'அமைப்புகள்',
+        settingsSub: 'தீமை உடனே முன்னோட்டமிட்டு, மாற்றங்களைச் சேமி என்பதைக் கிளிக் செய்து சேமிக்கவும்.',
+        saveChanges: 'மாற்றங்களைச் சேமி',
+        themeCardTitle: 'தீம்',
+        themeCardSub: 'லைட் அல்லது டார்க் மோடை உடனே முன்னோட்டமிடுங்கள்; சேமிக்க மாற்றங்களைச் சேமி என்பதைக் கிளிக் செய்யவும்.',
+        themeFieldLabel: 'தோற்ற தீம்',
+        lightMode: 'லைட் மோட்',
+        darkMode: 'டார்க் மோட்',
+        languageCardTitle: 'மொழி',
+        languageCardSub: 'English, தமிழ் அல்லது हिन्दी உடனே முன்னோட்டமிடுங்கள்; சேமிக்க மாற்றங்களைச் சேமி என்பதைக் கிளிக் செய்யவும்.',
+        languageFieldLabel: 'காட்சி மொழி',
+        profileTitle: 'சுயவிவரத் தகவல்',
+        profileSub: 'உங்கள் பெயர், மின்னஞ்சல் மற்றும் மாத வருமானத்தை புதுப்பிக்கவும்.',
+        fullNameLabel: 'முழுப் பெயர்',
+        emailLabel: 'மின்னஞ்சல் முகவரி',
+        incomeLabel: 'மாத அடிப்படை வருமானம்',
+        currencyCardTitle: 'நாணயம் & வடிவம்',
+        currencyCardSub: 'உங்கள் விருப்பமான நாணயம் மற்றும் எண் வடிவத்தை அமைக்கவும்.',
+        currencyLabel: 'முதன்மை நாணயம்',
+        numberFormatLabel: 'எண் வடிவம்',
+        changePwdTitle: 'கடவுச்சொல் மாற்றம்',
+        changePwdSub: 'உங்கள் SaveWise AI கணக்கைப் பாதுகாப்பாக வைக்க கடவுச்சொல்லை மாற்றவும்.',
+        currentPwdLabel: 'தற்போதைய கடவுச்சொல்',
+        newPwdLabel: 'புதிய கடவுச்சொல்',
+        confirmPwdLabel: 'புதிய கடவுச்சொல்லை உறுதிப்படுத்தவும்',
+        pwdHint: 'எழுத்துக்கள் மற்றும் எண்களுடன் குறைந்தது 6 எழுத்துக்கள் இருக்க வேண்டும்.',
+        updatePwdBtn: 'கடவுச்சொல் புதுப்பி',
+        notifTitle: 'அறிவிப்புகள் மற்றும் ஒலி எச்சரிக்கைகள்',
+        notifSub: 'பட்ஜெட் வரம்பு ஒலி, சேமிப்பு இலக்கு நினைவூட்டல்கள் மற்றும் பாலிசி எச்சரிக்கைகளைக் கட்டுப்படுத்தவும்.',
+        soundChimeTitle: 'அறிவிப்பு ஒலி மற்றும் பட்ஜெட் வரம்பு மணி',
+        soundChimeSub: 'பட்ஜெட் வரம்பு எட்டும்போது அல்லது அறிவிப்பு வரும்போது மென்மையான ஒலி ஒலிக்கும்',
+        testSoundBtn: 'ஒலி சோதனை',
+        budgetAlertTitle: 'பட்ஜெட் வரம்பு மற்றும் அதிகச் செலவு எச்சரிக்கை',
+        budgetAlertSub: 'மாத செலவு பட்ஜெட் வரம்பைத் தொடும்போது அல்லது தாண்டும்போது ஒலி மற்றும் எச்சரிக்கை வரும்',
+        testLimitBtn: 'வரம்பு ஒலி சோதனை',
+        goalAlertTitle: 'சேமிப்பு இலக்கு மைல்கல் அறிவிப்புகள்',
+        goalAlertSub: 'சேமிப்பு இலக்கில் 50%, 80%, 100% அடையும்போது அறிவிக்கவும்',
+        policyAlertTitle: 'பாலிசி பிரீமியம் தவணை நினைவூட்டல்கள்',
+        policyAlertSub: '90 நாட்களுக்குள் வரும் காப்பீட்டுத் தவணைகளைக் காட்டவும்',
+        helpCenterTitle: 'உதவி மையம்',
+        helpCenterSub: 'அமைப்புகளுக்குள்ளேயே உள்ளமைக்கப்பட்ட வழிகாட்டிகள் மற்றும் கேள்வி-பதில்கள்.',
+        topicGoalsTitle: 'சேமிப்பு இலக்கு வழிகாட்டி',
+        topicGoalsDesc: 'இலக்குகளை உருவாக்கவும், சேமிப்பு சேர்க்கவும், 2026 முதல் ஆண்டு விவரங்களைப் பார்க்கவும்.',
+        topicAlertsTitle: 'பட்ஜெட் எச்சரிக்கை & ஒலி',
+        topicAlertsDesc: 'அறிவிப்பு ஒலியை இயக்கி பட்ஜெட் வரம்பு எச்சரிக்கை ஒலியைச் சோதிக்கவும்.',
+        topicDataTitle: 'காப்புப்பிரதி & கணக்கு',
+        topicDataDesc: 'JSON காப்புப்பிரதியை ஏற்றுமதி/இறக்குமதி செய்யவும் அல்லது கணக்கை நிரந்தரமாக நீக்கவும்.',
+        faqLangQ: 'அனைத்து பக்கங்களிலும் தமிழ், English, हिन्दी மொழிகளை எப்படி மாற்றுவது?',
+        faqLangA: 'மொழி அட்டையில் தேர்ந்தெடுத்து உடனே பார்க்கவும்; பின்னர் மாற்றங்களைச் சேமி என்பதைக் கிளிக் செய்து சேமிக்கவும்.',
+        faqSoundQ: 'பட்ஜெட் வரம்பு வைக்கும்போது ஏன் ஒலி கேட்கவில்லை?',
+        faqSoundA: 'அறிவிப்பு ஒலி ஆன் செய்யப்பட்டுள்ளதா எனப் பார்த்து மாற்றங்களைச் சேமிக்கவும். வரம்பு ஒலி சோதனை பொத்தான் மூலம் ஒலியைச் சோதிக்கலாம்.',
+        faqBackupQ: 'JSON மூலம் தரவை எப்படி காப்புப்பிரதி எடுத்து மீட்டெடுப்பது?',
+        faqBackupA: 'தரவை ஏற்றுமதி செய் மூலம் savewise_backup.json கோப்பைப் பதிவிறக்கலாம்; JSON காப்புப்பிரதி இறக்குமதி மூலம் மீண்டும் மீட்டெடுக்கலாம்.',
+        faqDeleteQ: 'எனது SaveWise AI கணக்கை நீக்கினால் என்ன ஆகும்?',
+        faqDeleteA: 'கீழே உள்ள கணக்கை நீக்கு மூலம் உங்கள் சுயவிவரம், பட்ஜெட், பரிவர்த்தனைகள், இலக்குகள் மற்றும் உள்நுழைவுத் தரவு நிரந்தரமாக அழிக்கப்படும்.',
+        dataCardTitle: 'தரவு & கணக்கு',
+        dataCardSub: 'JSON காப்புப்பிரதி ஏற்றுமதி/இறக்குமதி, அமைப்புகளை மீட்டமைத்தல் அல்லது கணக்கை நீக்குதல்.',
+        backupRowTitle: 'கணக்குத் தரவு காப்புப்பிரதி & மீட்டெடுப்பு (JSON)',
+        backupRowSub: 'உங்கள் சுயவிவரம், இலக்குகள், நிதிகள் மற்றும் பரிவர்த்தனைகளை JSON கோப்பாகச் சேமிக்கவும் அல்லது மீட்டெடுக்கவும்.',
+        exportBtn: 'தரவை ஏற்றுமதி செய்',
+        importBtn: 'JSON காப்புப்பிரதி இறக்குமதி',
+        resetBtn: 'அமைப்புகளை மீட்டமை',
+        deleteRowTitle: 'SaveWise AI கணக்கை நீக்கு',
+        deleteRowSub: 'இந்தக் கணக்கையும் அதனுடன் தொடர்புடைய அனைத்துத் தரவையும் நிரந்தரமாக நீக்கவும்.',
+        deleteBtn: 'கணக்கை நீக்கு',
+        deleteModalTitle: 'கணக்கை நிரந்தரமாக நீக்கவா?',
+        deleteModalBody: 'இந்தக் கணக்கு',
+        deleteModalBodyEnd: 'மற்றும் அனைத்துச் சேமிக்கப்பட்ட தரவும் நிரந்தரமாக நீக்கப்படும். இதை மாற்ற முடியாது.',
+        typeDeleteLabel: 'உறுதி செய்ய',
+        toConfirmLabel: 'என டைப் செய்யவும்',
+        cancelBtn: 'ரத்து செய்',
+        confirmDeleteBtn: 'நிரந்தரமாக நீக்கு'
+      },
+      hi: {
+        pageTitle: 'SaveWise AI – सेटिंग्स',
+        navHome: 'होम',
+        navBudget: 'बजट',
+        navTransactions: 'लेनदेन',
+        navGoals: 'बचत लक्ष्य',
+        navAnalytics: 'एनालिटिक्स',
+        navChat: 'फिनोरा AI चैट',
+        navFeedback: 'फ़ीडबैक',
+        navSettings: 'सेटिंग्स',
+        navLogout: 'लॉगआउट',
+        settingsHeading: 'सेटिंग्स',
+        settingsSub: 'थीम का तुरंत प्रीव्यू देखें, फिर सब कुछ सेव करने के लिए बदलाव सहेजें पर क्लिक करें।',
+        saveChanges: 'बदलाव सहेजें',
+        themeCardTitle: 'थीम',
+        themeCardSub: 'लाइट या डार्क मोड का तुरंत प्रीव्यू देखें; सेव करने के लिए बदलाव सहेजें क्लिक करें।',
+        themeFieldLabel: 'अपीयरेंस थीम',
+        lightMode: 'लाइट मोड',
+        darkMode: 'डार्क मोड',
+        languageCardTitle: 'भाषा',
+        languageCardSub: 'English, தமிழ் या हिन्दी का तुरंत प्रीव्यू देखें; सेव करने के लिए बदलाव सहेजें क्लिक करें।',
+        languageFieldLabel: 'डिस्प्ले भाषा',
+        profileTitle: 'प्रोफ़ाइल जानकारी',
+        profileSub: 'अपना नाम, ईमेल और मासिक आय अपडेट करें।',
+        fullNameLabel: 'पूरा नाम',
+        emailLabel: 'ईमेल पता',
+        incomeLabel: 'मासिक मूल आय',
+        currencyCardTitle: 'मुद्रा और प्रारूप',
+        currencyCardSub: 'अपनी पसंदीदा मुद्रा और संख्या प्रारूप चुनें।',
+        currencyLabel: 'मुख्य मुद्रा',
+        numberFormatLabel: 'संख्या प्रारूप',
+        changePwdTitle: 'पासवर्ड बदलें',
+        changePwdSub: 'अपना SaveWise AI अकाउंट सुरक्षित रखने के लिए पासवर्ड अपडेट करें।',
+        currentPwdLabel: 'वर्तमान पासवर्ड',
+        newPwdLabel: 'नया पासवर्ड',
+        confirmPwdLabel: 'नए पासवर्ड की पुष्टि करें',
+        pwdHint: 'अक्षरों और अंकों के साथ कम से कम 6 अक्षर उपयोग करें।',
+        updatePwdBtn: 'पासवर्ड अपडेट करें',
+        notifTitle: 'नोटिफिकेशन और साउंड अलर्ट',
+        notifSub: 'बजट सीमा चेतावनी ध्वनि, बचत लक्ष्य रिमाइंडर और पॉलिसी अलर्ट नियंत्रित करें।',
+        soundChimeTitle: 'नोटिफिकेशन साउंड और बजट सीमा चाइम',
+        soundChimeSub: 'बजट सीमा पूरी होने या नोटिफिकेशन आने पर हल्की ध्वनि बजाएं',
+        testSoundBtn: 'साउंड टेस्ट',
+        budgetAlertTitle: 'बजट सीमा और अधिक खर्च अलर्ट',
+        budgetAlertSub: 'मासिक खर्च बजट सीमा तक पहुँचने या पार करने पर ध्वनि और अलर्ट दें',
+        testLimitBtn: 'सीमा अलर्ट टेस्ट',
+        goalAlertTitle: 'बचत लक्ष्य माइलस्टोन अलर्ट',
+        goalAlertSub: 'बचत लक्ष्य के 50%, 80% और 100% पहुँचने पर सूचित करें',
+        policyAlertTitle: 'पॉलिसी प्रीमियम देय रिमाइंडर',
+        policyAlertSub: '90 दिनों के भीतर आने वाले बीमा प्रीमियम दिखाएं',
+        helpCenterTitle: 'हेल्प सेंटर',
+        helpCenterSub: 'सेटिंग्स के अंदर ही गाइड और अक्सर पूछे जाने वाले प्रश्न।',
+        topicGoalsTitle: 'बचत लक्ष्य गाइड',
+        topicGoalsDesc: 'लक्ष्य बनाएं, बचत जोड़ें और 2026 से आगे का वार्षिक विवरण देखें।',
+        topicAlertsTitle: 'बजट अलर्ट और साउंड',
+        topicAlertsDesc: 'नोटिफिकेशन ध्वनि चालू करें और बजट सीमा चेतावनी ध्वनि जांचें।',
+        topicDataTitle: 'बैकअप और अकाउंट',
+        topicDataDesc: 'JSON बैकअप एक्सपोर्ट/इंपोर्ट करें या लोकल अकाउंट स्थायी रूप से हटाएं।',
+        faqLangQ: 'सभी पेजों पर तमिल, English और हिन्दी कैसे बदलें?',
+        faqLangA: 'भाषा कार्ड में चुनकर तुरंत प्रीव्यू देखें, फिर बदलाव सहेजें पर क्लिक करके सेव करें।',
+        faqSoundQ: 'बजट सीमा सेट करने पर नोटिफिकेशन साउंड क्यों नहीं आया?',
+        faqSoundA: 'सुनिश्चित करें कि नोटिफिकेशन साउंड चालू है और बदलाव सहेजें। सीमा अलर्ट टेस्ट बटन से ध्वनि जांच सकते हैं।',
+        faqBackupQ: 'JSON से डेटा का बैकअप और रिस्टोर कैसे करें?',
+        faqBackupA: 'डेटा एक्सपोर्ट करें से savewise_backup.json डाउनलोड करें और JSON बैकअप इंपोर्ट से कभी भी डेटा रिस्टोर करें।',
+        faqDeleteQ: 'SaveWise AI अकाउंट डिलीट करने पर क्या होगा?',
+        faqDeleteA: 'नीचे अकाउंट डिलीट करें से आपकी प्रोफ़ाइल, बजट, लेनदेन, लक्ष्य और लॉगिन डेटा इस ब्राउज़र से स्थायी रूप से हट जाएगा।',
+        dataCardTitle: 'डेटा और अकाउंट',
+        dataCardSub: 'JSON बैकअप एक्सपोर्ट/इंपोर्ट, सेटिंग्स रीसेट या अकाउंट स्थायी रूप से डिलीट करें।',
+        backupRowTitle: 'अकाउंट डेटा बैकअप और रिस्टोर (JSON)',
+        backupRowSub: 'अपनी प्रोफ़ाइल, लक्ष्य, फ़ंड और लेनदेन का JSON बैकअप सहेजें या रिस्टोर करें।',
+        exportBtn: 'डेटा एक्सपोर्ट करें',
+        importBtn: 'JSON बैकअप इंपोर्ट',
+        resetBtn: 'सेटिंग्स रीसेट करें',
+        deleteRowTitle: 'SaveWise AI अकाउंट डिलीट करें',
+        deleteRowSub: 'इस अकाउंट और इससे जुड़े सभी डेटा को लोकल स्टोरेज से स्थायी रूप से हटाएं।',
+        deleteBtn: 'अकाउंट डिलीट करें',
+        deleteModalTitle: 'अकाउंट स्थायी रूप से डिलीट करें?',
+        deleteModalBody: 'यह अकाउंट',
+        deleteModalBodyEnd: 'और सहेजा गया सारा डेटा इस ब्राउज़र से स्थायी रूप से हट जाएगा। इसे पूर्ववत नहीं किया जा सकता।',
+        typeDeleteLabel: 'पुष्टि के लिए',
+        toConfirmLabel: 'टाइप करें',
+        cancelBtn: 'रद्द करें',
+        confirmDeleteBtn: 'स्थायी रूप से डिलीट करें'
+      }
+    };
+
+    function renderThemeVisual(theme) {
+      const mode = theme === 'dark' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', mode);
+      document.body.classList.toggle('dark-theme', mode === 'dark');
+      document.documentElement.classList.toggle('dark-theme', mode === 'dark');
+      const lightBtn = document.getElementById('lightThemeBtn');
+      const darkBtn = document.getElementById('darkThemeBtn');
+      if (lightBtn) lightBtn.classList.toggle('active', mode === 'light');
+      if (darkBtn) darkBtn.classList.toggle('active', mode === 'dark');
+      return mode;
+    }
+
+    function renderLanguageVisual(lang) {
+      const active = (lang === 'ta' || lang === 'hi') ? lang : 'en';
+      document.documentElement.lang = active;
+      const dict = TRANSLATIONS[active] || TRANSLATIONS.en;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      return active;
+    }
+
+    function persistTheme(theme) {
+      const mode = renderThemeVisual(theme);
+      selectedTheme = mode;
+      localStorage.setItem('savewise_theme', mode);
+      try {
+        const parsed = JSON.parse(localStorage.getItem(userScopedKey));
+        if (parsed && typeof parsed === 'object') {
+          parsed.theme = mode;
+          parsed.settings = Object.assign({}, parsed.settings || {}, { theme: mode });
+          localStorage.setItem(userScopedKey, JSON.stringify(parsed));
+        }
+      } catch (e) {}
+      return mode;
+    }
+
+    function persistLanguage(lang) {
+      const active = renderLanguageVisual(lang);
+      selectedLang = active;
+      localStorage.setItem('savewise_lang', active);
+      try {
+        const parsed = JSON.parse(localStorage.getItem(userScopedKey));
+        if (parsed && typeof parsed === 'object') {
+          parsed.settings = Object.assign({}, parsed.settings || {}, { language: active });
+          localStorage.setItem(userScopedKey, JSON.stringify(parsed));
+        }
+      } catch (e) {}
+      return active;
+    }
+
+    // Immediate preview + cross-page storage sync
+    function previewThemeMode(mode) {
+      selectedTheme = persistTheme(mode);
+      playNotificationChime('normal');
+      showToast(
+        selectedTheme === 'dark'
+          ? 'Dark Mode active across pages — click Save Changes to confirm.'
+          : 'Light Mode active across pages — click Save Changes to confirm.'
+      );
+    }
+
+    window.SaveWiseTheme = {
+      get: function () {
+        const direct = localStorage.getItem('savewise_theme');
+        if (direct === 'dark' || direct === 'light') return direct;
+        try {
+          const parsed = JSON.parse(localStorage.getItem(userScopedKey) || '{}');
+          if (parsed.theme === 'dark' || parsed.theme === 'light') return parsed.theme;
+          if (parsed.settings && (parsed.settings.theme === 'dark' || parsed.settings.theme === 'light')) {
+            return parsed.settings.theme;
+          }
+        } catch (e) {}
+        return 'light';
+      },
+      apply: persistTheme,
+      init: function () {
+        return persistTheme(this.get());
+      }
+    };
+
+    window.SaveWiseI18n = {
+      translations: TRANSLATIONS,
+      getLang: function () {
+        const direct = localStorage.getItem('savewise_lang');
+        if (direct === 'ta' || direct === 'en' || direct === 'hi') return direct;
+        try {
+          const parsed = JSON.parse(localStorage.getItem(userScopedKey) || '{}');
+          if (parsed.settings && (parsed.settings.language === 'ta' || parsed.settings.language === 'en' || parsed.settings.language === 'hi')) {
+            return parsed.settings.language;
+          }
+        } catch (e) {}
+        return 'en';
+      },
+      apply: persistLanguage,
+      init: function () {
+        return persistLanguage(this.getLang());
+      }
+    };
+
+    // Keep open tabs/pages synced when theme or language changes
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'savewise_theme' && event.newValue) {
+        selectedTheme = renderThemeVisual(event.newValue);
+      }
+      if (event.key === 'savewise_lang' && event.newValue) {
+        selectedLang = renderLanguageVisual(event.newValue);
+        const langSel = document.getElementById('languageSelect');
+        if (langSel) langSel.value = selectedLang;
+      }
+    });
+
+    const HELP_GUIDES = {
+      goals: {
+        title: 'Saving Goals Guide',
+        body: '1. Click <b>+ Add Goal</b> to set a target amount and deadline.<br>2. Click <b>+ Add Savings</b> on any row to record deposits with a custom date.<br>3. Click any year bar (2026 onwards) or search a year to inspect how much you saved toward each goal in that year.'
+      },
+      alerts: {
+        title: 'Budget Alerts & Sound Guide',
+        body: '1. Toggle <b>Notification Sound &amp; Budget Limit Chime</b> ON to enable audio alerts.<br>2. Click <b>Test Sound</b> or <b>Test Limit Alert</b> to hear the chime immediately.<br>3. Click <b>Save Changes</b> to store your alert preferences.'
+      },
+      data: {
+        title: 'Backups & Account Guide',
+        body: 'Click <b>Export Data</b> to download a JSON backup or <b>Import JSON Backup</b> to restore a file. Use <b>Delete Account</b> at the bottom if you want to permanently remove your local account data.'
+      }
+    };
+
+    function playNotificationChime(type) {
+      const soundEnabled = document.getElementById('notifSound')
+        ? document.getElementById('notifSound').checked
+        : true;
+      if (!soundEnabled) return;
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const notes = type === 'limit'
+          ? [784, 659.25, 784]
+          : [587.33, 880];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === 'limit' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.22);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.24);
+        });
+
+        setTimeout(() => ctx.close(), 900);
+      } catch (e) {}
+    }
+
+    function onSoundToggleChange() {
+      const enabled = document.getElementById('notifSound').checked;
+      if (enabled) {
+        playNotificationChime('normal');
+        showToast('Notification sound enabled!');
+      } else {
+        showToast('Notification sound muted.');
+      }
+    }
+
+    function testNotificationSound() {
+      if (!document.getElementById('notifSound').checked) {
+        showToast('Turn ON Notification Sound first to test the chime!', true);
+        return;
+      }
+      playNotificationChime('normal');
+      showToast('Playing notification chime...');
+    }
+
+    function testBudgetLimitAlert() {
+      if (!document.getElementById('notifSound').checked) {
+        showToast('Turn ON Notification Sound to hear budget limit alerts!', true);
+        return;
+      }
+      playNotificationChime('limit');
+      showToast('Budget limit alert sound triggered!', true);
+    }
+
+    function openHelpTopic(key) {
+      const item = HELP_GUIDES[key];
+      if (!item) return;
+      document.getElementById('helpModalTitle').innerHTML = item.title;
+      document.getElementById('helpModalBody').innerHTML = item.body;
+      document.getElementById('helpTopicModal').style.display = 'flex';
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpTopicModal').style.display = 'none';
+    }
+
+    function openDeleteAccountModal() {
+      document.getElementById('deleteTargetEmail').textContent = currentUserEmail;
+      document.getElementById('deleteConfirmInput').value = '';
+      document.getElementById('deleteAccountModal').style.display = 'flex';
+      document.getElementById('deleteConfirmInput').focus();
+    }
+
+    function closeDeleteAccountModal() {
+      document.getElementById('deleteAccountModal').style.display = 'none';
+    }
+
+    function confirmDeleteAccount() {
+      const typed = document.getElementById('deleteConfirmInput').value.trim();
+      if (typed !== 'DELETE') {
+        showToast('Please type DELETE in capital letters to confirm.', true);
+        return;
+      }
+
+      localStorage.removeItem(userScopedKey);
+
+      const users = JSON.parse(localStorage.getItem('savewise_users') || '[]');
+      const remainingUsers = users.filter(u => u.email !== currentUserEmail);
+      localStorage.setItem('savewise_users', JSON.stringify(remainingUsers));
+
+      if (localStorage.getItem('savewise_current_user') === currentUserEmail) {
+        localStorage.removeItem('savewise_current_user');
+      }
+
+      closeDeleteAccountModal();
+      showToast('Account deleted permanently.');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 900);
+    }
+
+    function filterHelpFaqs() {
+      const q = document.getElementById('helpSearchInput').value.toLowerCase().trim();
+      document.querySelectorAll('#faqList .faq-item').forEach(item => {
+        const match = item.textContent.toLowerCase().includes(q);
+        item.style.display = match ? 'block' : 'none';
+        if (q && match) item.classList.add('open');
+      });
+    }
+
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.toggle('error', !!isError);
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function togglePwdVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    function handleChangePassword(event) {
+      event.preventDefault();
+      const currentPwd = document.getElementById('currentPwd').value;
+      const newPwd = document.getElementById('newPwd').value;
+      const confirmPwd = document.getElementById('confirmPwd').value;
+
+      if (newPwd.length < 6) {
+        showToast('New password must be at least 6 characters!', true);
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        showToast('New password and confirmation do not match!', true);
+        return;
+      }
+      if (currentPwd === newPwd) {
+        showToast('New password must differ from current password!', true);
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('savewise_users') || '[]');
+      const userIdx = users.findIndex(u => u.email === currentUserEmail);
+
+      if (userIdx !== -1) {
+        if (users[userIdx].password && users[userIdx].password !== currentPwd) {
+          showToast('Current password is incorrect!', true);
+          return;
+        }
+        users[userIdx].password = newPwd;
+        localStorage.setItem('savewise_users', JSON.stringify(users));
+      }
+
+      const data = getUserData();
+      if (data.profile.password && data.profile.password !== currentPwd && userIdx === -1) {
+        showToast('Current password is incorrect!', true);
+        return;
+      }
+      data.profile.password = newPwd;
+      data.profile.passwordUpdatedAt = new Date().toLocaleDateString('en-IN');
+      localStorage.setItem(userScopedKey, JSON.stringify(data));
+
+      document.getElementById('changePasswordForm').reset();
+      document.getElementById('pwdStatusHint').textContent = `Last updated on ${data.profile.passwordUpdatedAt}`;
+      playNotificationChime('normal');
+      showToast('Password updated successfully!');
+    }
+
+    function normalizeUserData(raw) {
+      const fallback = {
+        profile: { name: currentUserEmail.split('@')[0], email: currentUserEmail, baseIncome: 0, currency: '₹' },
+        budget: [],
+        transactions: [],
+        goals: [],
+        savingsLog: [],
+        funds: [],
+        theme: 'light',
+        settings: {
+          theme: 'light',
+          language: 'en',
+          currency: '₹',
+          numberFormat: 'en-IN',
+          bullionRegion: 'Tamil Nadu',
+          notifSound: true,
+          notifGoals: true,
+          notifPolicy: true,
+          notifBudget: true
+        }
+      };
+
+      const source = raw && typeof raw === 'object' ? raw : {};
+      const profile = Object.assign({}, fallback.profile, source.profile && typeof source.profile === 'object' ? source.profile : {});
+      const settings = Object.assign(
+        {},
+        fallback.settings,
+        source.settings && typeof source.settings === 'object' ? source.settings : {}
+      );
+      if (!source.settings && profile.currency) {
+        settings.currency = profile.currency;
+      }
+
+      // Keep every other saved field (customTotalLimit etc.) so nothing is lost
+      return Object.assign({}, source, {
+        profile,
+        budget: Array.isArray(source.budget) ? source.budget : [],
+        transactions: Array.isArray(source.transactions) ? source.transactions : [],
+        goals: Array.isArray(source.goals) ? source.goals : [],
+        savingsLog: Array.isArray(source.savingsLog) ? source.savingsLog : [],
+        funds: Array.isArray(source.funds) ? source.funds : [],
+        theme: source.theme || settings.theme || 'light',
+        settings
+      });
+    }
+
+    function getUserData() {
+      const parsed = JSON.parse(localStorage.getItem(userScopedKey));
+      return normalizeUserData(parsed);
+    }
+
+    function loadSettings() {
+      const data = getUserData();
+      const activeTheme = localStorage.getItem('savewise_theme') || data.theme || data.settings.theme || 'light';
+      const activeLang = localStorage.getItem('savewise_lang') || data.settings.language || 'en';
+
+      selectedTheme = persistTheme(activeTheme);
+      selectedLang = persistLanguage(activeLang);
+
+      document.getElementById('profName').value = data.profile.name || '';
+      document.getElementById('profEmail').value = data.profile.email || currentUserEmail;
+      document.getElementById('profIncome').value = data.profile.baseIncome || '';
+
+      if (data.profile.passwordUpdatedAt) {
+        document.getElementById('pwdStatusHint').textContent = `Last updated on ${data.profile.passwordUpdatedAt}`;
+      } else {
+        document.getElementById('pwdStatusHint').textContent = (TRANSLATIONS[selectedLang] || TRANSLATIONS.en).pwdHint;
+      }
+
+      document.getElementById('currencySelect').value = data.settings.currency || '₹';
+      document.getElementById('numberFormat').value = data.settings.numberFormat || 'en-IN';
+
+      document.getElementById('notifSound').checked = data.settings.notifSound !== false;
+      document.getElementById('notifGoals').checked = data.settings.notifGoals !== false;
+      document.getElementById('notifPolicy').checked = data.settings.notifPolicy !== false;
+      document.getElementById('notifBudget').checked = data.settings.notifBudget !== false;
+    }
+
+    function saveSettings() {
+      const data = getUserData();
+      const currency = document.getElementById('currencySelect').value;
+      const lang = selectedLang;
+
+      data.profile.name = document.getElementById('profName').value.trim();
+      data.profile.email = document.getElementById('profEmail').value.trim() || currentUserEmail;
+      data.profile.baseIncome = parseFloat(document.getElementById('profIncome').value) || 0;
+      data.profile.currency = currency;
+      data.theme = selectedTheme;
+
+      data.settings = {
+        theme: selectedTheme,
+        language: lang,
+        currency: currency,
+        numberFormat: document.getElementById('numberFormat').value,
+        bullionRegion: data.settings.bullionRegion || 'Tamil Nadu',
+        notifSound: document.getElementById('notifSound').checked,
+        notifGoals: document.getElementById('notifGoals').checked,
+        notifPolicy: document.getElementById('notifPolicy').checked,
+        notifBudget: document.getElementById('notifBudget').checked
+      };
+
+      localStorage.setItem('savewise_theme', selectedTheme);
+      localStorage.setItem('savewise_lang', lang);
+      localStorage.setItem(userScopedKey, JSON.stringify(data));
+      renderThemeVisual(selectedTheme);
+      renderLanguageVisual(lang);
+      playNotificationChime('normal');
+      showToast('Settings saved for all pages!');
+    }
+
+    function resetSettingsDefaults() {
+      if (!confirm('Reset preferences to default (Light Mode, English, INR ₹, sound & all alerts ON)?')) return;
+      const data = getUserData();
+      data.profile.currency = '₹';
+      data.theme = 'light';
+      data.settings = {
+        theme: 'light',
+        language: 'en',
+        currency: '₹',
+        numberFormat: 'en-IN',
+        bullionRegion: 'Tamil Nadu',
+        notifSound: true,
+        notifGoals: true,
+        notifPolicy: true,
+        notifBudget: true
+      };
+      localStorage.setItem('savewise_theme', 'light');
+      localStorage.setItem('savewise_lang', 'en');
+      localStorage.setItem(userScopedKey, JSON.stringify(data));
+      loadSettings();
+      showToast('Settings reset to defaults!');
+    }
+
+    function exportUserData() {
+      const data = getUserData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'savewise_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!');
+    }
+
+    function triggerImportBackup() {
+      document.getElementById('importBackupInput').click();
+    }
+
+    function handleImportBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            showToast('Invalid JSON backup structure!', true);
+            return;
+          }
+
+          const hasKnownKeys = ['profile', 'settings', 'goals', 'funds', 'transactions', 'budget', 'savingsLog']
+            .some(k => Object.prototype.hasOwnProperty.call(parsed, k));
+          if (!hasKnownKeys) {
+            showToast('File does not contain valid SaveWise AI data!', true);
+            return;
+          }
+
+          if (!confirm('Restore data from this JSON backup? Current local data for this account will be replaced.')) {
+            return;
+          }
+
+          const restored = normalizeUserData(parsed);
+          localStorage.setItem(userScopedKey, JSON.stringify(restored));
+          localStorage.setItem('savewise_theme', restored.settings.theme || 'light');
+          localStorage.setItem('savewise_lang', restored.settings.language || 'en');
+          loadSettings();
+          playNotificationChime('normal');
+          showToast('JSON backup restored successfully!');
+        } catch (err) {
+          showToast('Could not parse JSON backup file!', true);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function toggleFaq(btn) {
+      btn.closest('.faq-item').classList.toggle('open');
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('savewise_current_user');
+      window.location.href = 'login.html';
+    }
+
+    window.onload = loadSettings;
+  </script>
+</body>
+</html>

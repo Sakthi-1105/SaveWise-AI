@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaveWise AI - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cookie&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Palette */
+      --blue: #2d00f7;
+      --electric-indigo: #6a00f4;
+      --ultra-violet: #8900f2;
+      --purple-1: #a100f2;
+      --purple-2: #b100e8;
+      --hyper-magenta: #bc00dd;
+      --vivid-orchid-1: #d100d1;
+      --vivid-orchid-2: #db00b6;
+      --electric-rose: #e500a4;
+      --barbie-pink: #f20089;
+
+      --bg-gradient: linear-gradient(120deg, #f7f0ff, #ece0ff, #ffe3f3, #e6e1ff, #f7f0ff);
+      --panel-bg: rgba(255, 255, 255, 0.78);
+      --panel-border: rgba(137, 0, 242, 0.22);
+      --sidebar-bg: rgba(255, 255, 255, 0.94);
+      --modal-bg: rgba(255, 255, 255, 0.97);
+      --input-bg: rgba(161, 0, 242, 0.06);
+
+      --text-main: #1a0070;
+      --text-bold: #12004d;
+      --text-muted: #6a00f4;
+      --banner-value-color: #000000;
+
+      --accent-purple: #8900f2;
+      --accent-glow: rgba(137, 0, 242, 0.28);
+      --neon-green: #059669;
+      --neon-red: #f20089;
+      --neon-cyan: #2d00f7;
+      --neon-yellow: #d97706;
+      --card-shadow: 0 10px 30px rgba(137, 0, 242, 0.1);
+
+      --gradient-btn: linear-gradient(135deg, #2d00f7, #8900f2 45%, #f20089);
+      --sidebar-w: 270px;
+    }
+
+    body.dark-theme, html.dark-theme {
+      --bg-gradient: linear-gradient(120deg, #0d0030, #1a0070, #2a0057, #14003f, #0d0030);
+      --panel-bg: rgba(26, 0, 112, 0.5);
+      --panel-border: rgba(177, 0, 232, 0.35);
+      --sidebar-bg: rgba(13, 0, 48, 0.92);
+      --modal-bg: rgba(20, 0, 63, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.08);
+      --text-main: #f1e8ff;
+      --text-bold: #ffffff;
+      --text-muted: #d9c2ff;
+      --banner-value-color: #ffffff;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Malayalam', 'Noto Sans Telugu', 'Noto Sans Kannada', sans-serif;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ANIMATED GRADIENT BACKGROUND */
+    body {
+      background: var(--bg-gradient);
+      background-size: 300% 300%;
+      animation: gradientShift 16s ease infinite;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ---------- BACKGROUND LAYERS ---------- */
+    .bg-animation {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-animation, .bg-animation * { transition: none; }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(137, 0, 242, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(137, 0, 242, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+    }
+
+    body.dark-theme .grid-overlay {
+      background-image:
+        linear-gradient(rgba(217, 194, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 194, 255, 0.08) 1px, transparent 1px);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.5;
+      animation: pulseGlow 8s infinite alternate ease-in-out;
+    }
+
+    .orb-1 { width: 350px; height: 350px; background: rgba(45, 0, 247, 0.35); top: -50px; left: -50px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(242, 0, 137, 0.3); bottom: -80px; right: -80px; animation-delay: -4s; }
+    
+    .orb-3 { width: 300px; height: 300px; background: rgba(188, 0, 221, 0.3); top: 40%; left: 55%; animation-delay: -2s; }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.45; }
+      100% { transform: scale(1.2) translate(20px, 20px); opacity: 0.75; }
+    }
+
+    /* Rotating rings */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(137, 0, 242, 0.25);
+      animation: spin 40s linear infinite;
+    }
+    .ring-1 { width: 520px; height: 520px; top: -160px; right: -120px; }
+    .ring-2 {
+      width: 360px; height: 360px;
+      bottom: 12%;
+      left: calc(var(--sidebar-w) + 40px);
+      border-color: rgba(242, 0, 137, 0.22);
+      animation-direction: reverse;
+      animation-duration: 55s;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Animated savings bars */
+    .bars {
+      position: absolute;
+      left: var(--sidebar-w);
+      right: 0;
+      bottom: 0;
+      height: 28%;
+      display: flex;
+      align-items: flex-end;
+      gap: 2.2%;
+      padding: 0 3%;
+      opacity: 0.35;
+    }
+    .bars span {
+      flex: 1;
+      height: var(--h);
+      border-radius: 10px 10px 0 0;
+      transform-origin: bottom;
+      background: linear-gradient(180deg, #f20089, #8900f2 55%, #2d00f7);
+      animation: barPulse 4s ease-in-out infinite alternate;
+      animation-delay: var(--d);
+    }
+    @keyframes barPulse {
+      from { transform: scaleY(0.5); }
+      to   { transform: scaleY(1); }
+    }
+
+    /* Animated savings sparkline */
+    .sparkline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 34%;
+      opacity: 0.5;
+    }
+
+    .spark-line {
+      fill: none;
+      stroke: url(#sparkGrad);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: drawLine 7s ease-in-out infinite;
+    }
+
+    .spark-area {
+      fill: url(#areaGrad);
+      opacity: 0;
+      animation: fadeArea 7s ease-in-out infinite;
+    }
+
+    @keyframes drawLine {
+      0%   { stroke-dashoffset: 2000; }
+      60%  { stroke-dashoffset: 0; }
+      90%  { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes fadeArea {
+      0%, 30% { opacity: 0; }
+      60%, 90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Floating wealth symbols */
+    .wealth-symbol {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.5;
+      animation: floatUp 12s infinite linear;
+    }
+
+    .wealth-symbol:nth-of-type(1) { left: 30%; animation-duration: 9s;  animation-delay: 0s; }
+    .wealth-symbol:nth-of-type(2) { left: 45%; animation-duration: 13s; animation-delay: 2s; }
+    .wealth-symbol:nth-of-type(3) { left: 60%; animation-duration: 10s; animation-delay: 1s; }
+    .wealth-symbol:nth-of-type(4) { left: 78%; animation-duration: 14s; animation-delay: 4s; }
+    .wealth-symbol:nth-of-type(5) { left: 92%; animation-duration: 11s; animation-delay: 3s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Floating transaction cards */
+    .txn-layer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--sidebar-w);
+      right: 0;
+      overflow: hidden;
+    }
+
+    .txn-card {
+      position: absolute;
+      bottom: -100px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px 11px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(137, 0, 242, 0.22);
+      white-space: nowrap;
+      opacity: 0;
+      animation: txnRise var(--dur) linear var(--delay) infinite;
+    }
+
+    body.dark-theme .txn-card { background: rgba(40, 8, 120, 0.9); }
+
+    .txn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .txn-card.credit .txn-icon { background: linear-gradient(135deg, #2d00f7, #8900f2); }
+    .txn-card.debit  .txn-icon { background: linear-gradient(135deg, #db00b6, #f20089); }
+
+    .txn-info { display: flex; flex-direction: column; line-height: 1.25; }
+    .txn-title { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .txn-amount { font-size: 1.02rem; font-weight: 800; }
+    .txn-card.credit .txn-amount { color: var(--blue); }
+    .txn-card.debit  .txn-amount { color: var(--barbie-pink); }
+    body.dark-theme .txn-card.credit .txn-amount { color: #b5adff; }
+
+    @keyframes txnRise {
+      0%   { transform: translateY(0) rotate(var(--rot)); opacity: 0; }
+      8%   { opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translateY(-125vh) rotate(calc(var(--rot) * -1)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .orb, .wealth-symbol, .txn-card, .spark-line, .spark-area, .ring, .bars span { animation: none; }
+      .txn-layer { display: none; }
+      .spark-line { stroke-dashoffset: 0; }
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--panel-border);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      position: fixed;
+      height: 100vh;
+      z-index: 10;
+      box-shadow: 8px 0 30px rgba(137, 0, 242, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-bold);
+      margin-bottom: 36px;
+      padding: 0 8px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--gradient-btn);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .nav-item i { font-size: 1.15rem; color: var(--ultra-violet); }
+
+    .nav-item:hover {
+      background: rgba(137, 0, 242, 0.1);
+      color: var(--text-bold);
+      transform: translateX(5px);
+      border-color: rgba(137, 0, 242, 0.22);
+    }
+
+    .nav-item.active {
+      background: var(--gradient-btn);
+      color: #ffffff !important;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(137, 0, 242, 0.35);
+    }
+
+    .nav-item.active i { color: #ffffff !important; }
+
+    .nav-item.logout {
+      color: var(--barbie-pink);
+      font-weight: 800;
+      margin-top: auto;
+      background: rgba(242, 0, 137, 0.06);
+      border: 1px solid rgba(242, 0, 137, 0.2);
+    }
+
+    .nav-item.logout i { color: var(--barbie-pink); }
+
+    .nav-item.logout:hover {
+      background: rgba(242, 0, 137, 0.15);
+      color: var(--electric-rose);
+    }
+
+    
+    /* ---------- AUTH PAGE (no sidebar) ---------- */
+    :root {
+      --sidebar-w: 0px;
+      --font-title: 'Crimson Text', serif;
+      --font-sub: 'Cookie', cursive;
+      --gradient-title: linear-gradient(90deg, #2d00f7, #8900f2 40%, #d100d1 70%, #f20089);
+      --error-color: #f20089;
+    }
+    body.dark-theme { --error-color: #ff6b9d; }
+
+    body { justify-content: center; align-items: center; padding: 20px; overflow: hidden; }
+
+    .auth-card {
+      position: relative; z-index: 1; width: 100%; max-width: 440px;
+      background: var(--modal-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--panel-border); border-radius: 28px; padding: 40px 32px;
+      box-shadow: 0 20px 40px rgba(137, 0, 242, 0.22);
+      animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: calc(100vh - 40px); overflow-y: auto;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header { display: flex; justify-content: center; align-items: center; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon { width: 56px; height: 56px; background: var(--gradient-btn); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(137, 0, 242, 0.35); flex-shrink: 0; }
+
+    .brand-title h1 {
+      font-family: var(--font-title); font-size: 2.3rem; font-weight: 700; line-height: 1.1;
+      background: var(--gradient-title); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent; padding: 2px 4px 2px 0;
+    }
+    .brand-title p { font-family: var(--font-sub); font-size: 1.5rem; line-height: 1.1; color: var(--electric-rose); }
+    body.dark-theme .brand-title p { color: #ff9ccc; }
+
+    .form-title { font-family: var(--font-sub); font-size: 2rem; font-weight: 400; margin-bottom: 22px; text-align: center; color: var(--electric-indigo); }
+    body.dark-theme .form-title { color: #d9c2ff; }
+
+    .input-group { position: relative; margin-bottom: 20px; }
+    .input-group input { width: 100%; padding: 16px; background: var(--input-bg); border: 1px solid var(--panel-border); border-radius: 14px; color: var(--text-bold); font-size: 0.95rem; font-weight: 600; outline: none; }
+    .input-group label { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.88rem; font-weight: 600; pointer-events: none; transition: 0.25s ease all; }
+    .input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label {
+      top: 0; font-size: 0.75rem; padding: 2px 8px; background: var(--modal-bg); border-radius: 6px; color: var(--hyper-magenta);
+    }
+    body.dark-theme .input-group input:focus ~ label, body.dark-theme .input-group input:not(:placeholder-shown) ~ label { color: #ffffff; }
+    .input-group input:focus { border-color: var(--purple-2); box-shadow: 0 0 0 4px rgba(177, 0, 232, 0.18); }
+
+    .error-text { font-size: 0.78rem; font-weight: 700; color: var(--error-color); margin-top: 6px; display: none; line-height: 1.4; }
+
+    .submit-btn { width: 100%; padding: 16px; background: var(--gradient-btn); color: #ffffff; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 8px 25px rgba(137, 0, 242, 0.4); }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(242, 0, 137, 0.45); }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .submit-btn:focus-visible { outline: 3px solid var(--barbie-pink); outline-offset: 3px; }
+
+    .card-footer { text-align: center; margin-top: 24px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+    .card-footer a { color: var(--electric-rose); text-decoration: none; font-weight: 800; margin-left: 4px; }
+    body.dark-theme .card-footer a { color: #ffffff; text-decoration: underline; }
+    .card-footer a:hover { text-decoration: underline; }
+    .back-home { display: block; text-align: center; margin-top: 12px; font-size: 0.84rem; font-weight: 700; color: var(--text-muted); text-decoration: none; }
+    .back-home:hover { text-decoration: underline; }
+
+    /* Success popup – message text in black (white in dark theme) */
+    .mascot-modal-overlay {
+      position: fixed; inset: 0; background: rgba(13, 0, 48, 0.55); backdrop-filter: blur(8px);
+      display: flex; justify-content: center; align-items: center; z-index: 100;
+      opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .mascot-modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .mascot-card { background: var(--modal-bg); border: 1px solid var(--panel-border); border-radius: 24px; padding: 32px 28px; text-align: center; max-width: 360px; width: 90%; box-shadow: 0 20px 40px rgba(137, 0, 242, 0.25); }
+    .mascot-card h3 { font-family: var(--font-sub); font-size: 2.2rem; font-weight: 400; color: var(--banner-value-color); }
+    .mascot-card p { font-size: 0.95rem; font-weight: 700; color: var(--banner-value-color); margin-top: 6px; }
+    .mascot-avatar { font-size: 4rem; margin-bottom: 12px; }
+
+    @media (max-width: 480px) { .auth-card { padding: 32px 20px; } .brand-title h1 { font-size: 1.7rem; } }
+
+    /* ---------- EXTRA DESIGN LAYERS ---------- */
+    .deco-layer { position: absolute; top: 0; bottom: 0; left: var(--sidebar-w); right: 0; overflow: hidden; }
+    .aurora {
+      position: absolute; width: 140%; height: 70%; top: -25%; left: -20%;
+      background: conic-gradient(from 0deg at 50% 50%, rgba(45,0,247,.28), rgba(188,0,221,.24), rgba(242,0,137,.26), rgba(137,0,242,.24), rgba(45,0,247,.28));
+      filter: blur(110px); opacity: .55; animation: spin 60s linear infinite;
+    }
+    body.dark-theme .aurora { opacity: .4; }
+
+    .shape {
+      position: absolute; width: var(--sz); height: var(--sz);
+      border: 2px solid rgba(137,0,242,.3);
+      background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(137,0,242,.06));
+      animation: drift var(--t) ease-in-out infinite alternate; animation-delay: var(--d);
+    }
+    body.dark-theme .shape { background: linear-gradient(135deg, rgba(177,0,232,.18), rgba(45,0,247,.05)); border-color: rgba(217,194,255,.3); }
+    .shape.sq  { border-radius: 22%; }
+    .shape.ci  { border-radius: 50%; border-color: rgba(242,0,137,.32); }
+    .shape.tri { border: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, rgba(45,0,247,.22), rgba(242,0,137,.2)); }
+    .shape.hex { border: none; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); background: linear-gradient(135deg, rgba(137,0,242,.2), rgba(219,0,182,.2)); }
+    @keyframes drift {
+      from { transform: translateY(0) rotate(0deg); }
+      to   { transform: translateY(-46px) rotate(110deg); }
+    }
+
+    .sparkle {
+      position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
+      background: #bc00dd; box-shadow: 0 0 10px 2px rgba(188,0,221,.65);
+      opacity: 0; animation: twinkle var(--t) ease-in-out infinite; animation-delay: var(--d);
+    }
+    body.dark-theme .sparkle { background: #fff; box-shadow: 0 0 12px 3px rgba(217,194,255,.8); }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(.4); }
+      50%      { opacity: .9; transform: scale(1); }
+    }
+
+    /* Card polish */
+    .sync-card, .cat-card { position: relative; overflow: hidden; }
+    .sync-card::before, .cat-card::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+      background: var(--gradient-btn); opacity: .85;
+    }
+    .sync-card::after, .cat-card::after {
+      content: ""; position: absolute; width: 120px; height: 120px; right: -40px; bottom: -50px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(137,0,242,.18), transparent 70%); pointer-events: none;
+    }
+    .add-category-panel::before {
+      content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1.5px; pointer-events: none;
+      background: linear-gradient(135deg, rgba(45,0,247,.45), rgba(188,0,221,.25), rgba(242,0,137,.45));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .header-two-line-label { animation: welcomeGlow 5s ease-in-out infinite alternate; }
+    @keyframes welcomeGlow {
+      from { box-shadow: 0 10px 30px rgba(137,0,242,.10); }
+      to   { box-shadow: 0 12px 38px rgba(242,0,137,.22); }
+    }
+    .nav-item.active { animation: navGlow 3s ease-in-out infinite alternate; }
+    @keyframes navGlow {
+      from { box-shadow: 0 8px 20px rgba(137,0,242,.30); }
+      to   { box-shadow: 0 10px 28px rgba(242,0,137,.50); }
+    }
+    @media (max-width: 960px) { .shape, .sparkle { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .shape, .sparkle, .header-two-line-label, .nav-item.active { animation: none; }
+      .sparkle { opacity: .6; }
+    }
+
+    /* ---------- NAV SIZE LOCK (same in every page) ---------- */
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .sidebar .brand { font-size: 21.6px; }
+    .sidebar .nav-item { font-size: 15.2px !important; padding: 14px 20px; gap: 14px; line-height: 1.4; }
+    .sidebar .nav-item span { font-size: 15.2px !important; }
+    .sidebar .nav-item i { font-size: 18.4px !important; width: 20px; text-align: center; }
+    .sidebar .nav-links { gap: 10px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-animation" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+    <div class="orb orb-3"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="bars" id="barsLayer"></div>
+    <div class="deco-layer" id="decoLayer"></div>
+
+    <svg class="sparkline" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2d00f7"/>
+          <stop offset="50%" stop-color="#bc00dd"/>
+          <stop offset="100%" stop-color="#f20089"/>
+        </linearGradient>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8900f2" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#8900f2" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="spark-area" d="M0,170 L100,150 L200,160 L320,115 L430,130 L540,85 L650,100 L760,60 L880,75 L990,35 L1100,50 L1200,15 L1200,200 L0,200 Z"/>
+      <path class="spark-line" d="M0,170 L100,150 L200,160 L320,115 L430,130 L540,85 L650,100 L760,60 L880,75 L990,35 L1100,50 L1200,15"/>
+    </svg>
+
+    <div class="wealth-symbol">🪙</div>
+    <div class="wealth-symbol">💵</div>
+    <div class="wealth-symbol">📊</div>
+    <div class="wealth-symbol">💰</div>
+    <div class="wealth-symbol">💳</div>
+
+    <div class="txn-layer" id="txnLayer"></div>
+  </div>
+
+  
+  <div class="auth-card">
+    <div class="card-header">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div class="brand-title">
+          <h1>SaveWise AI</h1>
+          <p>Smart Savings Companion</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="form-title">Welcome Back!</h2>
+    <form onsubmit="handleLogin(event)">
+      <div class="input-group">
+        <input type="email" id="loginEmail" placeholder=" " required />
+        <label for="loginEmail">Email Address</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="loginPass" placeholder=" " required />
+        <label for="loginPass">Password</label>
+        <span class="error-text" id="loginError">Invalid Email or Password!</span>
+      </div>
+
+      <button type="submit" class="submit-btn" id="loginBtn">Login</button>
+    </form>
+
+    <div class="card-footer">
+      Don't have an account? <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <div class="mascot-modal-overlay" id="successModal">
+    <div class="mascot-card">
+      <div class="mascot-avatar">💵🪙</div>
+      <h3>Welcome Back!</h3>
+      <p id="welcomeMsg">Opening your Home page...</p>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Animated bars (background) ---------- */
+    (function buildBars() {
+      const layer = document.getElementById('barsLayer');
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement('span');
+        s.style.setProperty('--h', (30 + Math.random() * 70) + '%');
+        s.style.setProperty('--d', (-Math.random() * 4) + 's');
+        layer.appendChild(s);
+      }
+    })();
+
+    /* ---------- Floating transaction cards (background) ---------- */
+    (function buildTransactions() {
+      const layer = document.getElementById('txnLayer');
+      const txns = [
+        { icon: '💼', title: 'Salary Credited',  amount: '+₹50,000', type: 'credit' },
+        { icon: '🍔', title: 'Swiggy',           amount: '-₹320',    type: 'debit'  },
+        { icon: '🏦', title: 'Savings Deposit',  amount: '+₹5,000',  type: 'credit' },
+        { icon: '🛒', title: 'Grocery',          amount: '-₹1,450',  type: 'debit'  },
+        { icon: '📈', title: 'Mutual Fund SIP',  amount: '-₹2,000',  type: 'debit'  },
+        { icon: '🎁', title: 'Cashback',         amount: '+₹150',    type: 'credit' },
+        { icon: '⚡', title: 'EB Bill',          amount: '-₹890',    type: 'debit'  },
+        { icon: '☕', title: 'Coffee',           amount: '-₹120',    type: 'debit'  },
+        { icon: '💸', title: 'Freelance Income', amount: '+₹12,500', type: 'credit' },
+        { icon: '🚕', title: 'Cab Ride',         amount: '-₹260',    type: 'debit'  },
+        { icon: '📱', title: 'Mobile Recharge',  amount: '-₹299',    type: 'debit'  },
+        { icon: '🏠', title: 'Rent Received',    amount: '+₹8,000',  type: 'credit' },
+        { icon: '🎬', title: 'Movie Tickets',    amount: '-₹540',    type: 'debit'  },
+        { icon: '💊', title: 'Pharmacy',         amount: '-₹410',    type: 'debit'  }
+      ];
+
+      txns.forEach((t, i) => {
+        const dur = 13 + Math.random() * 7;
+        const el = document.createElement('div');
+        el.className = 'txn-card ' + t.type;
+        el.style.left = (2 + (i * 7.1) % 72) + '%';
+        el.style.setProperty('--dur', dur + 's');
+        el.style.setProperty('--delay', (-Math.random() * dur) + 's');
+        el.style.setProperty('--rot', (Math.random() * 8 - 4) + 'deg');
+        el.innerHTML =
+          '<div class="txn-icon">' + t.icon + '</div>' +
+          '<div class="txn-info">' +
+            '<span class="txn-title">' + t.title + '</span>' +
+            '<span class="txn-amount">' + t.amount + '</span>' +
+          '</div>';
+        layer.appendChild(el);
+      });
+    })();
+
+    /* ---------- Shapes & sparkles (background) ---------- */
+    (function buildDecor() {
+      const layer = document.getElementById('decoLayer');
+      const kinds = ['sq', 'ci', 'tri', 'hex', 'sq', 'hex', 'ci', 'tri', 'hex', 'sq'];
+      kinds.forEach((k, i) => {
+        const el = document.createElement('div');
+        el.className = 'shape ' + k;
+        el.style.setProperty('--sz', (34 + Math.random() * 54) + 'px');
+        el.style.setProperty('--t', (6 + Math.random() * 6) + 's');
+        el.style.setProperty('--d', (-Math.random() * 8) + 's');
+        el.style.left = (4 + (i * 9.7) % 90) + '%';
+        el.style.top = (6 + (i * 23) % 78) + '%';
+        layer.appendChild(el);
+      });
+      for (let i = 0; i < 28; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.setProperty('--s', (3 + Math.random() * 4) + 'px');
+        sp.style.setProperty('--t', (3 + Math.random() * 4) + 's');
+        sp.style.setProperty('--d', (-Math.random() * 8) + 's');
+        sp.style.left = (Math.random() * 100) + '%';
+        sp.style.top = (Math.random() * 100) + '%';
+        layer.appendChild(sp);
+      }
+    })();
+
+    
+    /* ---------- Shared helpers ---------- */
+    const USERS_KEY = 'savewise_users_list';
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; } catch (e) { return []; }
+    }
+    function saveUsers(list) { localStorage.setItem(USERS_KEY, JSON.stringify(list)); }
+
+    // Passwords are never stored in plain text: SHA-256 with the email as salt.
+    async function hashPassword(email, pwd) {
+      if (window.crypto && window.crypto.subtle) {
+        const bytes = new TextEncoder().encode('savewise:' + email + ':' + pwd);
+        const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return 'plain:' + pwd;
+    }
+
+    function applySavedTheme() {
+      const theme = localStorage.getItem('savewise_theme') === 'dark' ? 'dark' : 'light';
+      document.body.classList.toggle('dark-theme', theme === 'dark');
+      document.documentElement.classList.toggle('dark-theme', theme === 'dark');
+    }
+    applySavedTheme();
+
+    // Login page always shows the login form (Home opens only after a successful login).
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const registeredEmail = params.get('registeredEmail');
+      if (registeredEmail) document.getElementById('loginEmail').value = registeredEmail;
+    });
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const loginError = document.getElementById('loginError');
+      loginError.style.display = 'none';
+
+      const users = getUsers();
+      let idx = users.findIndex(u => u.email === email);
+      let user = idx > -1 ? users[idx] : null;
+
+      // very old accounts saved under savewise_user_<email>
+      if (!user) {
+        const legacyJson = localStorage.getItem('savewise_user_' + email);
+        if (legacyJson) {
+          try {
+            const l = JSON.parse(legacyJson);
+            user = { name: l.name || email.split('@')[0], email: email, password: l.pass || l.password };
+          } catch (err) {}
+        }
+      }
+
+      if (!user) {
+        loginError.innerText = 'No account found with this email! Please Register.';
+        loginError.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      let ok = false;
+      if (user.passHash) {
+        const h = await hashPassword(email, pass);
+        ok = (h === user.passHash) || (user.passHash.indexOf('plain:') === 0 && user.passHash === 'plain:' + pass);
+      } else {
+        ok = (user.password || user.pass) === pass;
+        if (ok) {
+          // upgrade an old plain-text account to a hashed password
+          const upgraded = { name: user.name, email: email, passHash: await hashPassword(email, pass), createdAt: user.createdAt || new Date().toISOString() };
+          if (idx > -1) users[idx] = upgraded; else users.push(upgraded);
+          saveUsers(users);
+          user = upgraded;
+        }
+      }
+      btn.disabled = false;
+
+      if (!ok) {
+        loginError.innerText = 'Incorrect Password! Please try again.';
+        loginError.style.display = 'block';
+        return;
+      }
+
+      localStorage.setItem('savewise_current_user', email);
+
+      // make sure this user has their own isolated data container
+      const dataKey = 'savewise_userData_' + email;
+      let stored = null;
+      try { stored = JSON.parse(localStorage.getItem(dataKey)); } catch (err) {}
+      if (!stored) {
+        stored = {
+          profile: { name: user.name, email: email, baseIncome: 0, currency: '₹' },
+          budget: [], transactions: [], goals: [], savingsLog: [], funds: [], customTotalLimit: 0,
+          theme: 'light',
+          settings: { theme: 'light', language: 'en', currency: '₹', numberFormat: 'en-IN', notifSound: true, notifGoals: true, notifPolicy: true, notifBudget: true }
+        };
+        localStorage.setItem(dataKey, JSON.stringify(stored));
+      }
+
+      // use THIS user's own theme and language (not the previous person's)
+      const theme = stored.theme || (stored.settings && stored.settings.theme) || 'light';
+      const lang = (stored.settings && stored.settings.language) || stored.language || 'en';
+      localStorage.setItem('savewise_theme', theme);
+      localStorage.setItem('savewise_lang', lang);
+
+      document.getElementById('welcomeMsg').innerText = 'Welcome back, ' + user.name + '! Opening your Home page...';
+      document.getElementById('successModal').classList.add('active');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+    }
+  </script>
+</body>
+</html>
